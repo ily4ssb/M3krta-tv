@@ -1,6 +1,6 @@
 {
-  "site": "http://localhost:8080",
-  "updated": "2026-12-16T12:29:31.622Z",
+  "site": "https://USERNAME.github.io/m3ekrta-tv",
+  "updated": "2026-12-16T12:38:42.396Z",
   "count": 27,
   "channels": [
     {
@@ -10,8 +10,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_hd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_hd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_hd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_hd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_hd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_hd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_hd/index.m3u8",
@@ -26,8 +26,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_1_fhd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_1_fhd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_1_fhd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_1_fhd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_1_fhd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/index.m3u8"
@@ -40,8 +40,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_2_fhd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_2_fhd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_2_fhd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_2_fhd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_2_fhd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/index.m3u8"
@@ -54,8 +54,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_3_fhd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_3_fhd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_3_fhd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_3_fhd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_3_fhd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_fhd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_fhd/index.m3u8"
@@ -68,8 +68,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_4_fhd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_4_fhd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_4_fhd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_4_fhd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_4_fhd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_4_fhd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_4_fhd/index.m3u8"
@@ -82,8 +82,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_5_fhd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_5_fhd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_5_fhd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_5_fhd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_5_fhd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_5_fhd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_5_fhd/index.m3u8"
@@ -96,8 +96,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_6_fhd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_6_fhd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_6_fhd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_6_fhd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_6_fhd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_6_fhd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_6_fhd/index.m3u8"
@@ -110,8 +110,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_7_fhd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_7_fhd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_7_fhd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_7_fhd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_7_fhd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_7_fhd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_7_fhd/index.m3u8"
@@ -124,8 +124,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_8_fhd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_8_fhd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_8_fhd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_8_fhd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_8_fhd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_8_fhd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_8_fhd/index.m3u8"
@@ -138,8 +138,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_9_fhd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_9_fhd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_9_fhd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_9_fhd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_9_fhd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_9_fhd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_9_fhd/index.m3u8"
@@ -152,8 +152,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_1_fr_hd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_1_fr_hd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_1_fr_hd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_1_fr_hd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_1_fr_hd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fr_hd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fr_hd/index.m3u8"
@@ -166,8 +166,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_2_fr_hd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_2_fr_hd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_2_fr_hd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_2_fr_hd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_2_fr_hd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fr_hd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fr_hd/index.m3u8"
@@ -180,8 +180,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_1_en_hd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_1_en_hd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_1_en_hd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_1_en_hd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_1_en_hd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_en_hd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_en_hd/index.m3u8"
@@ -194,8 +194,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_2_en_hd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_2_en_hd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_2_en_hd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_2_en_hd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_2_en_hd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_en_hd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_en_hd/index.m3u8"
@@ -208,8 +208,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sports_news.svg",
-      "page": "http://localhost:8080/channels/bein_sports_news.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sports_news",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sports_news.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sports_news",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sports_news/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sports_news/index.m3u8"
@@ -222,8 +222,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_xtra_1_hd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_xtra_1_hd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_xtra_1_hd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_xtra_1_hd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_xtra_1_hd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_1_hd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_1_hd/index.m3u8"
@@ -236,8 +236,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_xtra_2_hd.svg",
-      "page": "http://localhost:8080/channels/bein_sport_xtra_2_hd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_xtra_2_hd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_xtra_2_hd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_xtra_2_hd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_2_hd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_2_hd/index.m3u8"
@@ -250,8 +250,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_sport_nba.svg",
-      "page": "http://localhost:8080/channels/bein_sport_nba.html",
-      "player": "http://localhost:8080/player.html?ch=bein_sport_nba",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_sport_nba.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_sport_nba",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_nba/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_nba/index.m3u8"
@@ -264,8 +264,8 @@
       "group": "movies",
       "country": "QA",
       "logo": "logos/bein_movies_hd_1.svg",
-      "page": "http://localhost:8080/channels/bein_movies_hd_1.html",
-      "player": "http://localhost:8080/player.html?ch=bein_movies_hd_1",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_movies_hd_1.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_movies_hd_1",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_1/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_1/index.m3u8"
@@ -278,8 +278,8 @@
       "group": "movies",
       "country": "QA",
       "logo": "logos/bein_movies_hd_2.svg",
-      "page": "http://localhost:8080/channels/bein_movies_hd_2.html",
-      "player": "http://localhost:8080/player.html?ch=bein_movies_hd_2",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_movies_hd_2.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_movies_hd_2",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_2/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_2/index.m3u8"
@@ -292,8 +292,8 @@
       "group": "movies",
       "country": "QA",
       "logo": "logos/bein_movies_hd_3.svg",
-      "page": "http://localhost:8080/channels/bein_movies_hd_3.html",
-      "player": "http://localhost:8080/player.html?ch=bein_movies_hd_3",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_movies_hd_3.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_movies_hd_3",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_3/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_3/index.m3u8"
@@ -306,8 +306,8 @@
       "group": "movies",
       "country": "QA",
       "logo": "logos/bein_movies_hd_4.svg",
-      "page": "http://localhost:8080/channels/bein_movies_hd_4.html",
-      "player": "http://localhost:8080/player.html?ch=bein_movies_hd_4",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_movies_hd_4.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_movies_hd_4",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_4/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_4/index.m3u8"
@@ -320,8 +320,8 @@
       "group": "series",
       "country": "QA",
       "logo": "logos/bein_series_hd_1.svg",
-      "page": "http://localhost:8080/channels/bein_series_hd_1.html",
-      "player": "http://localhost:8080/player.html?ch=bein_series_hd_1",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_series_hd_1.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_series_hd_1",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_1/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_1/index.m3u8"
@@ -334,8 +334,8 @@
       "group": "series",
       "country": "QA",
       "logo": "logos/bein_series_hd_2.svg",
-      "page": "http://localhost:8080/channels/bein_series_hd_2.html",
-      "player": "http://localhost:8080/player.html?ch=bein_series_hd_2",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_series_hd_2.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_series_hd_2",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_2/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_2/index.m3u8"
@@ -348,8 +348,8 @@
       "group": "series",
       "country": "QA",
       "logo": "logos/bein_drama_hd.svg",
-      "page": "http://localhost:8080/channels/bein_drama_hd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_drama_hd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_drama_hd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_drama_hd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_drama_hd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_drama_hd/index.m3u8"
@@ -362,8 +362,8 @@
       "group": "series",
       "country": "QA",
       "logo": "logos/bein_gourmet_hd.svg",
-      "page": "http://localhost:8080/channels/bein_gourmet_hd.html",
-      "player": "http://localhost:8080/player.html?ch=bein_gourmet_hd",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_gourmet_hd.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_gourmet_hd",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_gourmet_hd/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_gourmet_hd/index.m3u8"
@@ -376,8 +376,8 @@
       "group": "sports",
       "country": "QA",
       "logo": "logos/bein_4k_hdr.svg",
-      "page": "http://localhost:8080/channels/bein_4k_hdr.html",
-      "player": "http://localhost:8080/player.html?ch=bein_4k_hdr",
+      "page": "https://USERNAME.github.io/m3ekrta-tv/channels/bein_4k_hdr.html",
+      "player": "https://USERNAME.github.io/m3ekrta-tv/player.html?ch=bein_4k_hdr",
       "streams": [
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_4k_hdr/index.m3u8",
         "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_4k_hdr/index.m3u8"
