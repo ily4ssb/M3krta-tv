@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>M3EKRTA TV — كل قنوات beIN Sports</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+<style>
+:root{--bg:#050505;--card:#141414;--card2:#1d1d1d;--red:#e50914;--red2:#ff2b36;--tx:#f2f2f2;--mut:#8d8d8d;--bd:#2a2a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:20;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 4%;background:rgba(5,5,5,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--red)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px;letter-spacing:1px;text-decoration:none;color:var(--tx)}
+.logo b{color:var(--red)}
+.search{flex:1;min-width:180px;max-width:460px;position:relative}
+.search input{width:100%;padding:10px 16px;border-radius:30px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px;outline:none;transition:.2s}
+.search input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,9,20,.25)}
+#gear{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:30px;padding:8px 14px;cursor:pointer}#gear:hover{border-color:var(--red)}
+#set{display:none;background:var(--card);border:1px solid var(--red);border-radius:12px;padding:14px;margin-bottom:18px}#set.on{display:block}#set input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--bd);background:#0b0b0b;color:var(--tx);direction:ltr;margin:8px 0}#set button{background:var(--red);color:#fff;border:0;padding:8px 16px;border-radius:8px;cursor:pointer;margin-inline-end:8px}#set button.g{background:#333}
+#status{margin-inline-start:auto;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+#status i{width:9px;height:9px;border-radius:50%;background:#777;display:inline-block}
+#status.ok i{background:#2ecc71;box-shadow:0 0 8px #2ecc71}#status.err i{background:var(--red)}#status.load i{background:#f1c40f;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+main{padding:18px 4% 40px;max-width:1500px;margin:auto}
+.player{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:26px;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.screen{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--bd)}
+video{width:100%;height:100%;background:#000;display:block}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.72);text-align:center;padding:20px;font-size:15px}
+.overlay.hide{display:none}
+.spin{width:46px;height:46px;border:4px solid #333;border-top-color:var(--red);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ctrl{position:absolute;bottom:0;inset-inline:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.ctrl button,.ctrl select{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px}
+.ctrl button:hover{background:var(--red)}.ctrl select{background:#222}
+.ctrl input[type=range]{accent-color:var(--red);width:90px}
+.ctrl .sp{flex:1}
+.now{display:flex;align-items:center;gap:12px;background:var(--card);padding:12px 16px;border-radius:12px;border:1px solid var(--bd)}
+.now img{width:48px;height:48px;object-fit:contain;background:#222;border-radius:8px;padding:4px}
+.now small{color:var(--mut)}
+.live{background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:700}
+.tabs,.qf{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tabs button,.qf button{background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:8px 16px;border-radius:30px;cursor:pointer;font-size:14px;transition:.2s}
+.tabs button:hover,.qf button:hover{border-color:var(--red)}
+.tabs button.on,.qf button.on{background:var(--red);border-color:var(--red);font-weight:700}
+h2{font-size:20px;margin:22px 0 8px;border-inline-start:4px solid var(--red);padding-inline-start:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.ch{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;cursor:pointer;text-align:center;position:relative;transition:.2s}
+.ch:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 8px 24px rgba(229,9,20,.2)}
+.ch.act{border-color:var(--red);background:var(--card2)}
+.ch .lg{height:64px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.ch img{max-width:100%;max-height:64px;object-fit:contain}
+.ch .ph{width:56px;height:56px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.ch .nm{font-size:13px;font-weight:700;line-height:1.3;min-height:34px}
+.ch .meta{font-size:11px;color:var(--mut);margin-top:4px}
+.q{position:absolute;top:8px;inset-inline-start:8px;background:#000;border:1px solid var(--red);color:var(--red2);font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px}
+.empty{color:var(--mut);padding:30px;text-align:center;grid-column:1/-1;background:var(--card);border-radius:12px}
+.note{font-size:12px;color:var(--mut);margin:8px 0}
+footer{border-top:1px solid var(--bd);padding:24px 4%;text-align:center;color:var(--mut);font-size:13px}
+footer b{color:var(--red)}
+@media(min-width:1000px){.player{grid-template-columns:2fr 1fr}.now{grid-column:1}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}.ctrl input[type=range]{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">
+    <svg width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#e50914"/><path d="M8 29V11l6 9 6-9v18M24 11h9M24 20h7M24 29h9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>M3EKRTA <b>TV</b></span>
+  </a>
+  <div class="search"><input id="q" type="search" placeholder="ابحث عن قناة..."></div>
+  <button id="gear" title="المصدر الخاص">⚙️ المصدر</button>
+  <div id="status" class="load"><i></i><span>جاري الاتصال...</span></div>
+</header>
+<main>
+  <div id="set">
+    <b>مصدرك الخاص (قائمة M3U)</b>
+    <p class="note">حط رابط HTTP أو HTTPS ديال قائمة M3U من مزود عندك الحق فبثه. الرابط كيتخزن غير فمتصفحك. السيرفر خاصو يسمح بـ CORS باش يخدم من الموقع.</p>
+    <input id="srcu" type="url" placeholder="http:// أو https://example.com/playlist.m3u">
+    <button id="srcs">حفظ</button><button id="srcd" class="g">مسح</button>
+    <span id="srcm" class="note"></span>
+  </div>
+  <section class="player">
+    <div class="screen">
+      <video id="v" playsinline></video>
+      <div id="ov" class="overlay"><div style="font-size:42px">📺</div><div>اختر قناة لبدء المشاهدة</div></div>
+      <div class="ctrl">
+        <button id="pp" aria-label="play">▶</button>
+        <button id="mu" aria-label="mute">🔊</button>
+        <input id="vol" type="range" min="0" max="1" step="0.05" value="1">
+        <span class="sp"></span>
+        <select id="ql" title="الجودة"><option value="-1">تلقائي</option></select>
+        <button id="fs" aria-label="fullscreen">⛶</button>
+      </div>
+    </div>
+    <div class="now">
+      <img id="nimg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+      <div><div id="ntitle" style="font-weight:800">—</div><small id="nsub">لا توجد قناة قيد التشغيل</small></div>
+      <span id="nlive" class="live" style="margin-inline-start:auto;display:none">LIVE</span>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="qf" id="qf"></div>
+
+  <h2>⭐ قنوات مقترحة</h2>
+  <div class="grid" id="rec"></div>
+  <h2 id="ttl">البث المباشر</h2>
+  <div class="grid" id="grid"><div class="empty">جاري تحميل القنوات...</div></div>
+  <p class="note" id="info"></p>
+</main>
+<footer>© <span id="yr"></span> <b>M3EKRTA TV</b> — روابط القنوات الرسمية ومصادرك الخاصة. لا نستضيف أي بث.</footer>
+
+<script>
+/* ============================================================
+   M3EKRTA TV — حزمة قنوات beIN Sports الكاملة
+   كل القنوات (رياضة + أفلام + مسلسلات + دراما + طبخ) من نفس
+   مصدر البثّ (CDN واحد) مع بدائل لكل قناة.
+   ============================================================ */
+const CONFIG={
+  // مصدر البث الأساسي: CDN يخدم حزمة beIN كاملة بـ CORS مفتوح
+  HOSTS:['http://edge01.cdn.omxx.net','http://edge02.cdn.omxx.net'],
+  PREFIX:'/live/ar/qa/bein/',
+  SUFFIX:'/index.m3u8',
+  TTL:3*3600*1000,          // مدة الكاش (3 ساعات)
+  REFRESH:30*60*1000,       // تحديث تلقائي كل 30 دقيقة
+  MAX:600
+};
+
+// [slug, الاسم بالعربية, الجودة الحقيقية من المانيفست, القسم]
+const BEIN=[
+  ['bein_sport_hd','beIN Sports','HD','sports'],
+  ['bein_sport_1_fhd','beIN Sports 1','FHD','sports'],
+  ['bein_sport_2_fhd','beIN Sports 2','FHD','sports'],
+  ['bein_sport_3_fhd','beIN Sports 3','HD','sports'],
+  ['bein_sport_4_fhd','beIN Sports 4','FHD','sports'],
+  ['bein_sport_5_fhd','beIN Sports 5','FHD','sports'],
+  ['bein_sport_6_fhd','beIN Sports 6','FHD','sports'],
+  ['bein_sport_7_fhd','beIN Sports 7','FHD','sports'],
+  ['bein_sport_8_fhd','beIN Sports 8','FHD','sports'],
+  ['bein_sport_9_fhd','beIN Sports 9','FHD','sports'],
+  ['bein_sport_1_fr_hd','beIN Sports 1 France','FHD','sports'],
+  ['bein_sport_2_fr_hd','beIN Sports 2 France','FHD','sports'],
+  ['bein_sport_1_en_hd','beIN Sports English 1','FHD','sports'],
+  ['bein_sport_2_en_hd','beIN Sports English 2','FHD','sports'],
+  ['bein_sports_news','beIN Sports News','FHD','sports'],
+  ['bein_sport_xtra_1_hd','beIN Sports Xtra 1','HD','sports'],
+  ['bein_sport_xtra_2_hd','beIN Sports Xtra 2','FHD','sports'],
+  ['bein_sport_nba','beIN Sports NBA','FHD','sports'],
+  ['bein_movies_hd_1','beIN Movies 1 Premiere','HD','movies'],
+  ['bein_movies_hd_2','beIN Movies 2 Action','HD','movies'],
+  ['bein_movies_hd_3','beIN Movies 3 Drama','HD','movies'],
+  ['bein_movies_hd_4','beIN Movies 4 Family','HD','movies'],
+  ['bein_series_hd_1','beIN Series 1','HD','series'],
+  ['bein_series_hd_2','beIN Series 2','HD','series'],
+  ['bein_drama_hd','beIN Drama 1','HD','series'],
+  ['bein_gourmet_hd','beIN Gourmet','HD','series'],
+  ['bein_4k_hdr','beIN Sports 4K HDR','4K','sports']
+];
+
+// شعارات (من iptv-org) — مع بديل بحرف القناة إذا فشل التحميل
+const LOGOS={"bein_sport_hd":"logos/bein_sport_hd.svg","bein_sport_1_fhd":"logos/bein_sport_1_fhd.svg","bein_sport_2_fhd":"logos/bein_sport_2_fhd.svg","bein_sport_3_fhd":"logos/bein_sport_3_fhd.svg","bein_sport_4_fhd":"logos/bein_sport_4_fhd.svg","bein_sport_5_fhd":"logos/bein_sport_5_fhd.svg","bein_sport_6_fhd":"logos/bein_sport_6_fhd.svg","bein_sport_7_fhd":"logos/bein_sport_7_fhd.svg","bein_sport_8_fhd":"logos/bein_sport_8_fhd.svg","bein_sport_9_fhd":"logos/bein_sport_9_fhd.svg","bein_sport_1_fr_hd":"logos/bein_sport_1_fr_hd.svg","bein_sport_2_fr_hd":"logos/bein_sport_2_fr_hd.svg","bein_sport_1_en_hd":"logos/bein_sport_1_en_hd.svg","bein_sport_2_en_hd":"logos/bein_sport_2_en_hd.svg","bein_sports_news":"logos/bein_sports_news.svg","bein_sport_xtra_1_hd":"logos/bein_sport_xtra_1_hd.svg","bein_sport_xtra_2_hd":"logos/bein_sport_xtra_2_hd.svg","bein_sport_nba":"logos/bein_sport_nba.svg","bein_movies_hd_1":"logos/bein_movies_hd_1.svg","bein_movies_hd_2":"logos/bein_movies_hd_2.svg","bein_movies_hd_3":"logos/bein_movies_hd_3.svg","bein_movies_hd_4":"logos/bein_movies_hd_4.svg","bein_series_hd_1":"logos/bein_series_hd_1.svg","bein_series_hd_2":"logos/bein_series_hd_2.svg","bein_drama_hd":"logos/bein_drama_hd.svg","bein_gourmet_hd":"logos/bein_gourmet_hd.svg","bein_4k_hdr":"logos/bein_4k_hdr.svg"};
+
+const $=id=>document.getElementById(id);
+const TABS=[['all','كل قنوات beIN'],['sports','beIN Sports'],['movies','beIN Movies'],['series','beIN Series/Drama'],['fh','FHD'],['mine','مصدري']];
+let CUSTOM=[],DATA=[],tab='all',qual='all',term='',cur=null,hls=null;
+$('yr').textContent=new Date().getFullYear();
+
+function setStatus(c,t){const s=$('status');s.className=c;s.querySelector('span').textContent=t}
+function qClass(h){return h>=2160?'4K':h>=1080?'FHD':h>=720?'HD':'SD'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* ---------- بناء المصادر (كل قناة لها 2-4 روابط بديلة) ---------- */
+function urlsFor(slug){
+  const out=[];
+  CONFIG.HOSTS.forEach(h=>out.push(h+CONFIG.PREFIX+slug+CONFIG.SUFFIX));
+  if(slug==='bein_sport_hd') CONFIG.HOSTS.forEach(h=>out.push(h+CONFIG.PREFIX+'bein_sport_1_fhd'+CONFIG.SUFFIX));
+  return out.map(u=>({u:u,h:0,l:''}));
+}
+
+/* ---------- الكاش ---------- */
+function buildData(){ return BEIN.map(b=>{
+  const [slug,nm,q,grp]=b;
+  return {id:slug,n:nm,c:'QA',cat:[grp],bein:true,sp:true,news:false,mine:false,
+          logo:LOGOS[slug]||'',s:urlsFor(slug),q:q};
+}); }
+
+async function load(force){
+  setStatus('load','جاري التحديث...');
+  try{
+    const c=JSON.parse(localStorage.getItem('m3tv')||'null');
+    if(c&&c.v===2&&!force&&Date.now()-c.t<CONFIG.TTL){DATA=c.d;setStatus('ok','متصل (من الكاش)');render();return}
+  }catch(e){}
+  DATA=buildData();
+  try{localStorage.setItem('m3tv',JSON.stringify({v:2,t:Date.now(),d:DATA}))}catch(e){}
+  setStatus('ok','متصل — '+DATA.length+' قناة beIN');
+  render();
+}
+
+function all(){return DATA.concat(CUSTOM)}
+function filtered(){
+  return all().filter(c=>{
+    if(tab==='sports'&&!c.cat.includes('sports'))return false;
+    if(tab==='movies'&&!c.cat.includes('movies'))return false;
+    if(tab==='series'&&!c.cat.includes('series'))return false;
+    if(tab==='fh'&&c.q!=='FHD'&&c.q!=='4K')return false;
+    if(tab==='mine'&&!c.mine)return false;
+    if(qual!=='all'&&c.q!==qual)return false;
+    if(term&&!c.n.toLowerCase().includes(term))return false;
+    return true;
+  });
+}
+const FALLBACK_LOGO='https://icon.horse/icon/beinsports.com';
+function card(c){
+  const letter=esc(c.n.replace(/^beIN\s*/i,'')[0]||'B');
+  const logo=c.logo?`<img loading="lazy" src="${esc(c.logo)}" alt="" data-fb="${esc(FALLBACK_LOGO)}" data-l="${letter}" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<div class=ph>'+this.dataset.l+'</div>'}">`:`<div class="ph">${letter}</div>`;
+  return `<div class="ch${cur&&cur.id===c.id?' act':''}" data-id="${esc(c.id)}"><span class="q">${c.q}</span><div class="lg">${logo}</div><div class="nm">${esc(c.n)}</div><div class="meta">${c.external?'فتح الموقع الرسمي':esc(c.c||'')+' · '+c.s.length+' مصدر'}</div></div>`;
+}
+function render(){
+  $('tabs').innerHTML=TABS.map(t=>`<button class="${t[0]===tab?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');
+  $('qf').innerHTML=['all','FHD','HD','SD'].map(q=>`<button class="${q===qual?'on':''}" data-q="${q}">${q==='all'?'كل الجودات':q}</button>`).join('');
+  const f=filtered();
+  $('ttl').textContent='قنوات beIN ('+f.length+')';
+  $('grid').innerHTML=f.length?f.slice(0,CONFIG.MAX).map(card).join(''):'<div class="empty">لا توجد قنوات مطابقة.</div>';
+  $('rec').innerHTML=DATA.slice(0,6).map(card).join('')||'<div class="empty">—</div>';
+  $('info').textContent=f.length>CONFIG.MAX?'يتم عرض أول '+CONFIG.MAX+' قناة، استخدم البحث لتضييق النتائج.':'';
+}
+
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;render()}};
+$('qf').onclick=e=>{const b=e.target.closest('button');if(b){qual=b.dataset.q;render()}};
+$('q').oninput=e=>{term=e.target.value.trim().toLowerCase();render()};
+document.addEventListener('click',e=>{const c=e.target.closest('.ch');if(c){const ch=all().find(x=>x.id===c.dataset.id);if(ch){if(ch.external){window.open(ch.external,'_blank','noopener,noreferrer');return}play(ch,0);render();window.scrollTo({top:0,behavior:'smooth'})}}});
+
+/* ---------- Player ---------- */
+const v=$('v');
+function overlay(html,spin){const o=$('ov');o.classList.remove('hide');o.innerHTML=(spin?'<div class="spin"></div>':'')+html}
+function play(ch,i){
+  cur=ch;const s=ch.s[i];
+  $('ntitle').textContent=ch.n;$('nsub').textContent=ch.q+' · '+(ch.c||'')+' · مصدر '+(i+1)+'/'+ch.s.length;
+  $('nimg').src=ch.logo||$('nimg').src;$('nlive').style.display='inline-block';
+  overlay('<div>جاري التحميل...</div>',true);
+  if(hls){hls.destroy();hls=null}
+  const ql=$('ql');ql.innerHTML='<option value="-1">تلقائي</option>';
+  const fail=m=>{
+    const n=i+1<ch.s.length?`<button onclick="play(cur,${i+1})" style="background:var(--red);color:#fff;border:0;padding:8px 16px;border-radius:8px;cursor:pointer">جرّب مصدرًا آخر</button>`:'';
+    overlay(`<div>⚠️ ${m}</div>${n}`);
+  };
+  if(window.Hls&&Hls.isSupported()){
+    hls=new Hls({maxBufferLength:20});
+    hls.loadSource(s.u);hls.attachMedia(v);
+    let started=false;
+    hls.on(Hls.Events.MANIFEST_PARSED,(_,d)=>{
+      started=true;
+      d.levels.forEach((l,k)=>ql.insertAdjacentHTML('beforeend',`<option value="${k}">${l.height?l.height+'p':'مستوى '+(k+1)}</option>`));
+      v.play().catch(()=>{});
+    });
+    hls.on(Hls.Events.ERROR,(_,d)=>{
+      if(!d.fatal)return;
+      // فشل المصدر → انتقل تلقائيًا للبديل التالي قبل عرض الخطأ
+      if(i+1<ch.s.length){play(ch,i+1);return}
+      fail('تعذّر تشغيل هذا البث (غير متاح أو محظور من المتصفح).');
+    });
+  }else if(v.canPlayType('application/vnd.apple.mpegurl')){
+    v.src=s.u;v.play().catch(()=>{});
+    v.onerror=()=>{if(i+1<ch.s.length)play(ch,i+1);else fail('تعذّر تشغيل هذا البث.')};
+  }else fail('المتصفح لا يدعم HLS.');
+}
+window.play=play;
+v.onplaying=()=>{$('ov').classList.add('hide');$('pp').textContent='⏸'};
+v.onwaiting=()=>overlay('',true);
+v.onpause=()=>$('pp').textContent='▶';
+$('pp').onclick=()=>v.paused?v.play():v.pause();
+$('mu').onclick=()=>{v.muted=!v.muted;$('mu').textContent=v.muted?'🔇':'🔊'};
+$('vol').oninput=e=>{v.volume=e.target.value;v.muted=false};
+$('ql').onchange=e=>{if(hls)hls.currentLevel=+e.target.value};
+$('fs').onclick=()=>{const s=document.querySelector('.screen');document.fullscreenElement?document.exitFullscreen():(s.requestFullscreen||s.webkitRequestFullscreen||v.webkitEnterFullscreen).call(s.requestFullscreen?s:v)};
+
+async function loadCustom(){
+  CUSTOM=[];const u=localStorage.getItem('m3src')||'';$('srcu').value=u;
+  if(!u){$('srcm').textContent='';render();return}
+  try{
+    const r=await fetch(u);if(!r.ok)throw new Error(r.status);
+    const L=(await r.text()).split(/\r?\n/);let m=null;
+    L.forEach(l=>{l=l.trim();
+      if(l.startsWith('#EXTINF')){m={n:(l.split(',').slice(1).join(',')||'').trim(),logo:(l.match(/tvg-logo="([^"]*)"/)||[])[1]||'',g:(l.match(/group-title="([^"]*)"/)||[])[1]||''}}
+      else if(l&&!l.startsWith('#')&&m){
+        if(/^https?:\/\//i.test(l)){const q=/fhd|1080/i.test(m.n)?'FHD':/\bsd\b|480|360/i.test(m.n)?'SD':'HD';
+          CUSTOM.push({id:'c'+CUSTOM.length,n:m.n||'قناة',c:m.g,cat:[],bein:false,sp:true,news:false,mine:true,logo:m.logo,s:[{u:l,h:0,l:''}],q:q})}
+        m=null}});
+    $('srcm').textContent='✔ '+CUSTOM.length+' قناة من مصدرك (شوفها فتبويب «مصدري»)';
+  }catch(e){$('srcm').textContent='✖ تعذر تحميل القائمة (تأكد من الرابط و CORS)'}
+  render();
+}
+$('gear').onclick=()=>$('set').classList.toggle('on');
+$('srcs').onclick=()=>{const u=$('srcu').value.trim();if(u&&!/^https?:\/\//i.test(u)){$('srcm').textContent='خاص الرابط يبدا بـ http:// أو https://';return}localStorage.setItem('m3src',u);loadCustom()};
+$('srcd').onclick=()=>{localStorage.removeItem('m3src');loadCustom()};
+load().then(loadCustom);
+setInterval(()=>load(true),CONFIG.REFRESH);
+
+/* --- deep link support: player.html?ch=<slug> --- */
+(function(){
+  var want=new URLSearchParams(location.search).get('ch');
+  if(!want)return;
+  var tries=0;
+  var t=setInterval(function(){
+    if(++tries>100){clearInterval(t);return}
+    var ch=(typeof all==='function')?all().find(function(x){return x.id===want}):null;
+    if(ch){clearInterval(t);play(ch,0);render();window.scrollTo({top:0});
+      /* autoplay fallback for deep links: mute + retry if the browser blocked sound */
+      setTimeout(function(){
+        try{ if(v.paused){ v.muted=true; var m=document.getElementById('mu'); if(m)m.textContent='🔇'; v.play().catch(function(){}); } }catch(e){}
+      },1500);
+    }
+  },100);
+})();
+</script>
+</body>
+</html>

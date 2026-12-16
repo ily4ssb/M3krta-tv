@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120">
+  <rect width="200" height="120" rx="14" fill="#111"/>
+  <rect x="4" y="4" width="192" height="112" rx="11" fill="none" stroke="#e50914" stroke-width="2"/>
+  <text x="100" y="44" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="26" fill="#e50914">beIN</text>
+  <text x="100" y="72" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="19" fill="#fff">Sports Xtra</text>
+  <text x="100" y="94" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" fill="#bbb">1</text>
+  <text x="100" y="112" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="10" fill="#666">HD</text>
+</svg>

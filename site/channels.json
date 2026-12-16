@@ -1,0 +1,387 @@
+{
+  "site": "http://localhost:8080",
+  "updated": "2026-12-16T12:29:31.622Z",
+  "count": 27,
+  "channels": [
+    {
+      "id": "bein_sport_hd",
+      "name": "beIN Sports",
+      "quality": "HD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_hd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_hd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_hd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_hd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_hd/index.m3u8",
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_1_fhd",
+      "name": "beIN Sports 1",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_1_fhd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_1_fhd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_1_fhd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_2_fhd",
+      "name": "beIN Sports 2",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_2_fhd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_2_fhd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_2_fhd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_3_fhd",
+      "name": "beIN Sports 3",
+      "quality": "HD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_3_fhd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_3_fhd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_3_fhd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_fhd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_fhd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_4_fhd",
+      "name": "beIN Sports 4",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_4_fhd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_4_fhd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_4_fhd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_4_fhd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_4_fhd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_5_fhd",
+      "name": "beIN Sports 5",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_5_fhd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_5_fhd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_5_fhd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_5_fhd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_5_fhd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_6_fhd",
+      "name": "beIN Sports 6",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_6_fhd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_6_fhd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_6_fhd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_6_fhd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_6_fhd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_7_fhd",
+      "name": "beIN Sports 7",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_7_fhd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_7_fhd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_7_fhd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_7_fhd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_7_fhd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_8_fhd",
+      "name": "beIN Sports 8",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_8_fhd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_8_fhd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_8_fhd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_8_fhd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_8_fhd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_9_fhd",
+      "name": "beIN Sports 9",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_9_fhd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_9_fhd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_9_fhd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_9_fhd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_9_fhd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_1_fr_hd",
+      "name": "beIN Sports 1 France",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_1_fr_hd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_1_fr_hd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_1_fr_hd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fr_hd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fr_hd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_2_fr_hd",
+      "name": "beIN Sports 2 France",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_2_fr_hd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_2_fr_hd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_2_fr_hd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fr_hd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fr_hd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_1_en_hd",
+      "name": "beIN Sports English 1",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_1_en_hd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_1_en_hd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_1_en_hd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_en_hd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_en_hd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_2_en_hd",
+      "name": "beIN Sports English 2",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_2_en_hd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_2_en_hd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_2_en_hd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_en_hd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_en_hd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sports_news",
+      "name": "beIN Sports News",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sports_news.svg",
+      "page": "http://localhost:8080/channels/bein_sports_news.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sports_news",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sports_news/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sports_news/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_xtra_1_hd",
+      "name": "beIN Sports Xtra 1",
+      "quality": "HD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_xtra_1_hd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_xtra_1_hd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_xtra_1_hd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_1_hd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_1_hd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_xtra_2_hd",
+      "name": "beIN Sports Xtra 2",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_xtra_2_hd.svg",
+      "page": "http://localhost:8080/channels/bein_sport_xtra_2_hd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_xtra_2_hd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_2_hd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_2_hd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_sport_nba",
+      "name": "beIN Sports NBA",
+      "quality": "FHD",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_sport_nba.svg",
+      "page": "http://localhost:8080/channels/bein_sport_nba.html",
+      "player": "http://localhost:8080/player.html?ch=bein_sport_nba",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_nba/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_nba/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_movies_hd_1",
+      "name": "beIN Movies 1 Premiere",
+      "quality": "HD",
+      "group": "movies",
+      "country": "QA",
+      "logo": "logos/bein_movies_hd_1.svg",
+      "page": "http://localhost:8080/channels/bein_movies_hd_1.html",
+      "player": "http://localhost:8080/player.html?ch=bein_movies_hd_1",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_1/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_1/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_movies_hd_2",
+      "name": "beIN Movies 2 Action",
+      "quality": "HD",
+      "group": "movies",
+      "country": "QA",
+      "logo": "logos/bein_movies_hd_2.svg",
+      "page": "http://localhost:8080/channels/bein_movies_hd_2.html",
+      "player": "http://localhost:8080/player.html?ch=bein_movies_hd_2",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_2/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_2/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_movies_hd_3",
+      "name": "beIN Movies 3 Drama",
+      "quality": "HD",
+      "group": "movies",
+      "country": "QA",
+      "logo": "logos/bein_movies_hd_3.svg",
+      "page": "http://localhost:8080/channels/bein_movies_hd_3.html",
+      "player": "http://localhost:8080/player.html?ch=bein_movies_hd_3",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_3/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_3/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_movies_hd_4",
+      "name": "beIN Movies 4 Family",
+      "quality": "HD",
+      "group": "movies",
+      "country": "QA",
+      "logo": "logos/bein_movies_hd_4.svg",
+      "page": "http://localhost:8080/channels/bein_movies_hd_4.html",
+      "player": "http://localhost:8080/player.html?ch=bein_movies_hd_4",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_4/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_4/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_series_hd_1",
+      "name": "beIN Series 1",
+      "quality": "HD",
+      "group": "series",
+      "country": "QA",
+      "logo": "logos/bein_series_hd_1.svg",
+      "page": "http://localhost:8080/channels/bein_series_hd_1.html",
+      "player": "http://localhost:8080/player.html?ch=bein_series_hd_1",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_1/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_1/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_series_hd_2",
+      "name": "beIN Series 2",
+      "quality": "HD",
+      "group": "series",
+      "country": "QA",
+      "logo": "logos/bein_series_hd_2.svg",
+      "page": "http://localhost:8080/channels/bein_series_hd_2.html",
+      "player": "http://localhost:8080/player.html?ch=bein_series_hd_2",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_2/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_2/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_drama_hd",
+      "name": "beIN Drama 1",
+      "quality": "HD",
+      "group": "series",
+      "country": "QA",
+      "logo": "logos/bein_drama_hd.svg",
+      "page": "http://localhost:8080/channels/bein_drama_hd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_drama_hd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_drama_hd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_drama_hd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_gourmet_hd",
+      "name": "beIN Gourmet",
+      "quality": "HD",
+      "group": "series",
+      "country": "QA",
+      "logo": "logos/bein_gourmet_hd.svg",
+      "page": "http://localhost:8080/channels/bein_gourmet_hd.html",
+      "player": "http://localhost:8080/player.html?ch=bein_gourmet_hd",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_gourmet_hd/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_gourmet_hd/index.m3u8"
+      ]
+    },
+    {
+      "id": "bein_4k_hdr",
+      "name": "beIN Sports 4K HDR",
+      "quality": "4K",
+      "group": "sports",
+      "country": "QA",
+      "logo": "logos/bein_4k_hdr.svg",
+      "page": "http://localhost:8080/channels/bein_4k_hdr.html",
+      "player": "http://localhost:8080/player.html?ch=bein_4k_hdr",
+      "streams": [
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_4k_hdr/index.m3u8",
+        "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_4k_hdr/index.m3u8"
+      ]
+    }
+  ]
+}
