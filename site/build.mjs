@@ -13,7 +13,8 @@ const OUT = __dirname;
 const SITE = process.env.SITE_URL || 'http://localhost:8080';
 
 /* ---------- data ---------- */
-const HOSTS = ['http://edge01.cdn.omxx.net', 'http://edge02.cdn.omxx.net'];
+// HTTPS-capable hosts (the old http://edge0*.cdn hosts refuse port 443 and get blocked as mixed content on GitHub Pages)
+const HOSTS = ['https://fluss200.streamer.omxx.net'];
 const PREFIX = '/live/ar/qa/bein/';
 const SUFFIX = '/index.m3u8';
 
@@ -101,6 +102,8 @@ function urlsFor(slug) {
   const out = [];
   HOSTS.forEach(h => out.push(h + PREFIX + slug + SUFFIX));
   if (slug === 'bein_sport_hd') HOSTS.forEach(h => out.push(h + PREFIX + 'bein_sport_1_fhd' + SUFFIX));
+  // alternate source: the HTTP-only edge host (works when the site is served over HTTP / locally)
+  out.push('http://edge01.cdn.omxx.net' + PREFIX + slug + SUFFIX);
   return out;
 }
 

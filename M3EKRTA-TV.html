@@ -119,7 +119,7 @@ footer b{color:var(--red)}
    ============================================================ */
 const CONFIG={
   // مصدر البث الأساسي: CDN يخدم حزمة beIN كاملة بـ CORS مفتوح
-  HOSTS:['http://edge01.cdn.omxx.net','http://edge02.cdn.omxx.net'],
+  HOSTS:['https://fluss200.streamer.omxx.net'], // HTTPS-capable CDN host (edge0* are HTTP-only → blocked on HTTPS sites)
   PREFIX:'/live/ar/qa/bein/',
   SUFFIX:'/index.m3u8',
   TTL:3*3600*1000,          // مدة الكاش (3 ساعات)
@@ -203,6 +203,8 @@ function urlsFor(slug){
   const out=[];
   CONFIG.HOSTS.forEach(h=>out.push(h+CONFIG.PREFIX+slug+CONFIG.SUFFIX));
   if(slug==='bein_sport_hd') CONFIG.HOSTS.forEach(h=>out.push(h+CONFIG.PREFIX+'bein_sport_1_fhd'+CONFIG.SUFFIX));
+  // بديل: مضيف HTTP فقط (يشتغل لما الموقع مخدوم بـ HTTP / محليًا)
+  out.push('http://edge01.cdn.omxx.net'+CONFIG.PREFIX+slug+CONFIG.SUFFIX);
   return out.map(u=>({u:u,h:0,l:''}));
 }
 
@@ -217,10 +219,10 @@ async function load(force){
   setStatus('load','جاري التحديث...');
   try{
     const c=JSON.parse(localStorage.getItem('m3tv')||'null');
-    if(c&&c.v===2&&!force&&Date.now()-c.t<CONFIG.TTL){DATA=c.d;setStatus('ok','متصل (من الكاش)');render();return}
+    if(c&&c.v===3&&!force&&Date.now()-c.t<CONFIG.TTL){DATA=c.d;setStatus('ok','متصل (من الكاش)');render();return}
   }catch(e){}
   DATA=buildData();
-  try{localStorage.setItem('m3tv',JSON.stringify({v:2,t:Date.now(),d:DATA}))}catch(e){}
+  try{localStorage.setItem('m3tv',JSON.stringify({v:3,t:Date.now(),d:DATA}))}catch(e){}
   setStatus('ok','متصل — '+DATA.length+' قناة beIN');
   render();
 }
