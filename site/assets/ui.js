@@ -96,12 +96,14 @@
       if (term.length < 2) { hideSug(); return; }
       searchTimer = setTimeout(function () {
         var my = ++seq;
-        if (!T.configured()) return;
-        T.Q.search(term).then(function (d) {
-          if (my !== seq) return;
-          sugData = (d.results || []).map(function (r) { return T.norm(r); }).filter(Boolean);
-          renderSug(sugData, term);
-        }).catch(function () { hideSug(); });
+        T.ready().then(function () {
+          if (my !== seq || !T.configured()) return;
+          T.Q.search(term).then(function (d) {
+            if (my !== seq) return;
+            sugData = (d.results || []).map(function (r) { return T.norm(r); }).filter(Boolean);
+            renderSug(sugData, term);
+          }).catch(function () { hideSug(); });
+        });
       }, 320);
     });
     input.addEventListener('keydown', function (e) {
@@ -160,13 +162,13 @@
     var isAnime = item.isAnime;
     return '<a class="mc" href="' + T.href(item) + '" title="' + esc(item.title) + '">' +
       '<div class="poster">' +
-        '<img alt="' + esc(item.title) + '" loading="lazy" ' + (p ? 'data-src="' + esc(p) + '"' : '') + ' data-fb="' + T.PLACEHOLDER + '">' +
-        (rating ? '<span class="rating">★ ' + rating + '</span>' : '') +
-        badgeHtml +
-        '<div class="ovl"><span class="play">▶ المشاهدة</span></div>' +
+      '<img alt="' + esc(item.title) + '" loading="lazy" ' + (p ? 'data-src="' + esc(p) + '"' : '') + ' data-fb="' + T.PLACEHOLDER + '">' +
+      (rating ? '<span class="rating">★ ' + rating + '</span>' : '') +
+      badgeHtml +
+      '<div class="ovl"><span class="play">▶ المشاهدة</span></div>' +
       '</div>' +
       '<div class="body"><div class="ttl">' + esc(item.title) + '</div>' +
-        '<div class="meta"><span>' + kind + '</span>' + (item.year ? '<span class="dot">' + esc(item.year) + '</span>' : '') + (isAnime ? '<span class="dot">Anime</span>' : '') + '</div>' +
+      '<div class="meta"><span>' + kind + '</span>' + (item.year ? '<span class="dot">' + esc(item.year) + '</span>' : '') + (isAnime ? '<span class="dot">Anime</span>' : '') + '</div>' +
       '</div></a>';
   }
   function cardHtml(list, opts) {

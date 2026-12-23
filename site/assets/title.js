@@ -216,14 +216,16 @@
     id = param('id');
     var root = UI.qs('#detail');
     if (!id) { root.innerHTML = UI.stateHtml('error', 'لم يتم تحديد عنوان.'); return; }
-    if (!T.configured()) { UI.showConfigError(root); return; }
-    root.innerHTML = '<div class="state"><div class="spin"></div><div>جاري تحميل التفاصيل...</div></div>';
-    T.Q.title(type, id).then(function (d) {
-      if (!d || d.success === false) throw new Error('not found');
-      render(d);
-    }).catch(function () {
-      root.innerHTML = UI.stateHtml('error', 'تعذر تحميل تفاصيل هذا العنوان.') +
-        '<div style="text-align:center;margin-top:14px"><a class="btn ghost sm" href="index.html">العودة للرئيسية</a></div>';
+    T.ready().then(function () {
+      if (!T.configured()) { UI.showConfigError(root); return; }
+      root.innerHTML = '<div class="state"><div class="spin"></div><div>جاري تحميل التفاصيل...</div></div>';
+      T.Q.title(type, id).then(function (d) {
+        if (!d || d.success === false) throw new Error('not found');
+        render(d);
+      }).catch(function () {
+        root.innerHTML = UI.stateHtml('error', 'تعذر تحميل تفاصيل هذا العنوان.') +
+          '<div style="text-align:center;margin-top:14px"><a class="btn ghost sm" href="index.html">العودة للرئيسية</a></div>';
+      });
     });
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);

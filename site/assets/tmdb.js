@@ -27,6 +27,33 @@
   var KEY = CFG.TMDB_API_KEY || CFG.apiKey || '';
   var TOKEN = CFG.TMDB_READ_TOKEN || CFG.readToken || '';
   var LANG = CFG.LANG || 'en-US';
+  var READY = null;
+
+  /* If this page got a stale (empty) cached config — e.g. from before the key was
+     deployed — retry tmdb-config.js with a cache-busting query once. */
+  function configuredNow() { return !!(PROXY || KEY || TOKEN); }
+  var RELOADED = false;
+  function reloadConfig() {
+    if (RELOADED) return;
+    RELOADED = true;
+    var s = document.createElement('script');
+    s.src = 'assets/tmdb-config.js?refresh=' + Date.now();
+    s.onload = function () {
+      var c = window.M3EKRTA_CONFIG || {};
+      PROXY = (c.PROXY || '').replace(/\/+$/, ''); KEY = c.TMDB_API_KEY || ''; TOKEN = c.TMDB_READ_TOKEN || ''; LANG = c.LANG || LANG;
+      CFG = c;
+    };
+    document.head.appendChild(s);
+  }
+  READY = new Promise(function (resolve) {
+    if (configuredNow()) { resolve(true); return; }
+    reloadConfig();
+    // wait for the script onload (or give up after 3s)
+    var t = setInterval(function () {
+      if (configuredNow()) { clearInterval(t); resolve(true); }
+    }, 50);
+    setTimeout(function () { clearInterval(t); resolve(configuredNow()); }, 3000);
+  });
 
   var IMG = 'https://image.tmdb.org/t/p';
   var PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
@@ -86,6 +113,9 @@
   }
 
   function configured() { return !!(PROXY || KEY || TOKEN); }
+
+  /* true while a config reload is still in flight (don't show "not configured" yet) */
+  function pending() { return !configuredNow() && READY !== null; }
 
   /**
    * api('/movie/popular', { page: 1 })
@@ -203,7 +233,8 @@
   };
 
   window.TMDB = {
-    CFG: CFG, proxy: PROXY, configured: configured,
+    CFG: CFG, proxy: PROXY, configured: configured, pending: pending,
+    ready: function () { return READY; },
     api: api, Q: Q,
     img: img, poster: poster, backdrop: backdrop, profile: profile, still: still, PLACEHOLDER: PLACEHOLDER,
     norm: normItem, href: href,

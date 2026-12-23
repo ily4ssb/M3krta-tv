@@ -26,23 +26,23 @@
       var bg = it.backdrop_path ? T.backdrop(it.backdrop_path, 'w1280') : '';
       host.innerHTML =
         '<div class="hero-banner">' +
-          '<div class="bg on" style="background-image:url(\'' + bg + '\')"></div>' +
-          '<div class="shade"></div>' +
-          '<div class="inner">' +
-            '<div class="kicker">' + (it.type === 'tv' ? 'مسلسل مميز' : 'فيلم مميز') + ' • الأكثر رواجًا</div>' +
-            '<h1>' + UI.esc(it.title) + '</h1>' +
-            '<div class="facts">' +
-              (it.rating ? '<span class="rate">★ ' + it.rating.toFixed(1) + '</span>' : '') +
-              (it.year ? '<span>' + UI.esc(it.year) + '</span>' : '') +
-              '<span class="txt">' + (it.type === 'tv' ? 'مسلسل' : 'فيلم') + '</span>' +
-            '</div>' +
-            '<p class="desc">' + UI.esc(it.overview || '') + '</p>' +
-            '<div class="acts">' +
-              '<a class="btn" href="' + T.href(it) + '">▶ المشاهدة والتفاصيل</a>' +
-              '<a class="btn ghost" href="player.html?type=' + it.type + '&id=' + it.id + '">▶ تشغيل مباشر</a>' +
-            '</div>' +
-          '</div>' +
-          '<div class="dots">' + items.map(function (_, i) { return '<i class="' + (i === idx ? 'on' : '') + '" data-i="' + i + '" role="button" aria-label="شريحة ' + (i + 1) + '"></i>'; }).join('') + '</div>' +
+        '<div class="bg on" style="background-image:url(\'' + bg + '\')"></div>' +
+        '<div class="shade"></div>' +
+        '<div class="inner">' +
+        '<div class="kicker">' + (it.type === 'tv' ? 'مسلسل مميز' : 'فيلم مميز') + ' • الأكثر رواجًا</div>' +
+        '<h1>' + UI.esc(it.title) + '</h1>' +
+        '<div class="facts">' +
+        (it.rating ? '<span class="rate">★ ' + it.rating.toFixed(1) + '</span>' : '') +
+        (it.year ? '<span>' + UI.esc(it.year) + '</span>' : '') +
+        '<span class="txt">' + (it.type === 'tv' ? 'مسلسل' : 'فيلم') + '</span>' +
+        '</div>' +
+        '<p class="desc">' + UI.esc(it.overview || '') + '</p>' +
+        '<div class="acts">' +
+        '<a class="btn" href="' + T.href(it) + '">▶ المشاهدة والتفاصيل</a>' +
+        '<a class="btn ghost" href="player.html?type=' + it.type + '&id=' + it.id + '">▶ تشغيل مباشر</a>' +
+        '</div>' +
+        '</div>' +
+        '<div class="dots">' + items.map(function (_, i) { return '<i class="' + (i === idx ? 'on' : '') + '" data-i="' + i + '" role="button" aria-label="شريحة ' + (i + 1) + '"></i>'; }).join('') + '</div>' +
         '</div>';
       UI.qsa('.dots i', host).forEach(function (dot) {
         dot.onclick = function () { idx = +dot.dataset.i; paint(); restart(); };
@@ -140,22 +140,24 @@
   /* ---------- boot ---------- */
   function boot() {
     renderCategories();
-    if (!T.configured()) {
-      // Configuration status banner only inside the streaming area
-      var host = UI.qs('#hero'); if (host) host.innerHTML = UI.stateHtml('config');
-      UI.qsa('.msec [data-track]').forEach(function (t) { t.innerHTML = ''; });
-      UI.qsa('.msec').forEach(function (s) { s.style.display = 'none'; });
-      return;
-    }
-    // hero: trending items with artwork
-    T.Q.trending('week').then(function (d) {
-      var items = normList(d).filter(function (x) { return x.backdrop_path && x.overview; }).slice(0, 5);
-      renderHero(items);
-    }).catch(function () {
-      var host = UI.qs('#hero'); if (host) host.innerHTML = '';
+    T.ready().then(function () {
+      if (!T.configured()) {
+        // Configuration status banner only inside the streaming area
+        var host = UI.qs('#hero'); if (host) host.innerHTML = UI.stateHtml('config');
+        UI.qsa('.msec [data-track]').forEach(function (t) { t.innerHTML = ''; });
+        UI.qsa('.msec').forEach(function (s) { s.style.display = 'none'; });
+        return;
+      }
+      // hero: trending items with artwork
+      T.Q.trending('week').then(function (d) {
+        var items = normList(d).filter(function (x) { return x.backdrop_path && x.overview; }).slice(0, 5);
+        renderHero(items);
+      }).catch(function () {
+        var host = UI.qs('#hero'); if (host) host.innerHTML = '';
+      });
+      lazySections();
+      renderGenres();
     });
-    lazySections();
-    renderGenres();
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
   else boot();

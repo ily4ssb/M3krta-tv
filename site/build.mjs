@@ -199,6 +199,11 @@ const logoImg = (c, cls = '', rel = '') => {
 
 /* ---------- shared CSS lives in assets/site.css (single source of truth) ---------- */
 
+/* cache-busting: append ?v=<build id> to every local asset reference so a new
+   deploy is picked up immediately (GitHub Pages caches assets for 10 minutes) */
+const BUILD_ID = String(Date.now());
+const asset = p => `${p}?v=${BUILD_ID}`;
+
 /* ---------- shared head + header (every page) ---------- */
 const LOGO_SVG = `<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e50914"/><path d="M8 29V11l6 9 6-9v18M24 11h9M24 20h7M24 29h9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -214,12 +219,12 @@ const head = ({ title, desc, canonical, page, scripts = [], extraHead = '' }) =>
 <link rel="canonical" href="${esc(canonical)}">
 <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
 <link rel="preconnect" href="https://api.themoviedb.org" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="${asset('assets/site.css')}">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js" defer></script>
-<script src="assets/tmdb-config.js" defer></script>
-<script src="assets/tmdb.js" defer></script>
-<script src="assets/ui.js" defer></script>
-${scripts.map(s => `<script src="${s}" defer></script>`).join('\n')}
+<script src="${asset('assets/tmdb-config.js')}" defer></script>
+<script src="${asset('assets/tmdb.js')}" defer></script>
+<script src="${asset('assets/ui.js')}" defer></script>
+${scripts.map(s => `<script src="${asset(s)}" defer></script>`).join('\n')}
 ${extraHead}
 </head>
 <body data-page="${esc(page)}">`;
@@ -495,7 +500,7 @@ function playerPage() {
   },100);
 })();
 </script>`;
-  src = src.replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="icon" href="favicon.svg">\n<link rel="stylesheet" href="assets/site.css">\n<link rel="stylesheet" href="assets/player.css">\n<script src="assets/tmdb-config.js" defer></script>\n<script src="assets/tmdb.js" defer></script>\n<script src="assets/ui.js" defer></script>\n<script src="assets/player.js" defer></script>');
+  src = src.replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="icon" href="favicon.svg">\n<link rel="stylesheet" href="' + asset('assets/site.css') + '">\n<link rel="stylesheet" href="' + asset('assets/player.css') + '">\n<script src="' + asset('assets/tmdb-config.js') + '" defer></script>\n<script src="' + asset('assets/tmdb.js') + '" defer></script>\n<script src="' + asset('assets/ui.js') + '" defer></script>\n<script src="' + asset('assets/player.js') + '" defer></script>');
   // compact the original inline <style> so scrolling past it isn't needed
   src = src.replace(/<style>\n([\s\S]*?)\n<\/style>/, function (m, css) { return '<style>\n' + css.split('\n').map(function (l) { return l.trim(); }).filter(Boolean).join('\n') + '\n</style>'; });
   /* use self-hosted SVG logos in the single-page player too */
@@ -517,7 +522,7 @@ function channelPage(c) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="${rel}favicon.svg">
 <link rel="canonical" href="${SITE}/${c.page}">
-<link rel="stylesheet" href="${rel}assets/site.css">
+<link rel="stylesheet" href="${rel}${asset('assets/site.css')}">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js" defer></script>
 <style>
 /* channel page keeps its own minimal player styles (relative to the original inline player) */

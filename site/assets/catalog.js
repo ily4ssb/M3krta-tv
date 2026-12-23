@@ -326,10 +326,14 @@
       });
     }
     renderTabs();
-    var ready = cfg.genres ? T.genres(cfg.kind === 'all' ? 'movie' : cfg.kind).then(function () {
-      if (cfg.kind === 'all') return T.genres('tv');
-    }).catch(function () { }) : Promise.resolve();
-    ready.then(function () { renderFilters(); load(); loadHero(); });
+    var start = function () {
+      var ready = cfg.genres ? T.genres(cfg.kind === 'all' ? 'movie' : cfg.kind).then(function () {
+        if (cfg.kind === 'all') return T.genres('tv');
+      }).catch(function () { }) : Promise.resolve();
+      ready.then(function () { renderFilters(); load(); loadHero(); });
+    };
+    // wait for a stale-config reload (if any) before deciding whether TMDB is configured
+    T.ready().then(start, start);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
   else boot();

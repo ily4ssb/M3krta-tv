@@ -393,19 +393,21 @@
 
   function boot() {
     shell(); bindControls();
-    if (!T.configured()) { UI.showConfigError(UI.qs('#mp')); return; }
-    loadOwnStreams();
-    showOverlay('<div class="spin"></div><div>جاري تحميل بيانات العنوان...</div>');
-    T.Q.title(type, id).then(function (d) {
-      if (!d || d.success === false) throw new Error('not found');
-      state.data = d;
-      renderInfo();
-      renderMore();
-      if (type === 'tv') { renderEpisodes(); }
-      else playCurrent();
-    }).catch(function () {
-      UI.qs('#mp').innerHTML = UI.stateHtml('error', 'تعذر تحميل هذا العنوان.') +
-        '<div style="text-align:center;margin-top:12px"><a class="btn ghost sm" href="index.html">الرئيسية</a></div>';
+    T.ready().then(function () {
+      if (!T.configured()) { UI.showConfigError(UI.qs('#mp')); return; }
+      loadOwnStreams();
+      showOverlay('<div class="spin"></div><div>جاري تحميل بيانات العنوان...</div>');
+      T.Q.title(type, id).then(function (d) {
+        if (!d || d.success === false) throw new Error('not found');
+        state.data = d;
+        renderInfo();
+        renderMore();
+        if (type === 'tv') { renderEpisodes(); }
+        else playCurrent();
+      }).catch(function () {
+        UI.qs('#mp').innerHTML = UI.stateHtml('error', 'تعذر تحميل هذا العنوان.') +
+          '<div style="text-align:center;margin-top:12px"><a class="btn ghost sm" href="index.html">الرئيسية</a></div>';
+      });
     });
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
