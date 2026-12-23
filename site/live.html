@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>البث المباشر — قنوات beIN | M3EKRTA TV</title>
+<meta name="description" content="شاهد كل قنوات beIN Sports بث مباشر — رياضة، أفلام، مسلسلات — بجودات حتى 4K HDR على M3EKRTA TV">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="favicon.svg">
+<link rel="canonical" href="https://ily4ssb.github.io/M3krta-tv/live.html">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="preconnect" href="https://api.themoviedb.org" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js" defer></script>
+<script src="assets/tmdb-config.js" defer></script>
+<script src="assets/tmdb.js" defer></script>
+<script src="assets/ui.js" defer></script>
+<script src="assets/live.js" defer></script>
+
+</head>
+<body data-page="live">
+<header class="site">
+  <a class="logo" href="index.html" aria-label="M3EKRTA TV">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e50914"/><path d="M8 29V11l6 9 6-9v18M24 11h9M24 20h7M24 29h9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>M3EKRTA <b>TV</b></span>
+  </a>
+  <div class="search">
+    <span class="ico" aria-hidden="true">🔍</span>
+    <input id="gsearch" type="search" placeholder="ابحث عن قناة..." autocomplete="off" aria-label="بحث">
+    <div class="sug" id="gsug"></div>
+  </div>
+  <nav class="nav" aria-label="التنقل الرئيسي"></nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="big"><img loading="lazy" src="logos/bein_sport_hd.svg" alt="beIN Sports" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+    <div style="flex:1;min-width:220px">
+      <h1>البث المباشر — <span style="color:var(--red)">beIN Sports</span></h1>
+      <p class="sub">27 قناة — رياضة، أفلام، مسلسلات — بث مباشر وجودات حتى 4K HDR.</p>
+      <div class="row">
+        <a class="btn" href="player.html?ch=bein_sport_hd">▶ ابدأ المشاهدة</a>
+        <a class="btn ghost" href="player.html">🎛️ مصدر M3U الخاص بي</a>
+      </div>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="on" data-t="all">كل قنوات beIN</button>
+    <button data-t="sports">beIN Sports</button>
+    <button data-t="movies">beIN Movies</button>
+    <button data-t="series">beIN Series/Drama</button>
+    <button data-t="fh">FHD / 4K</button>
+  </div>
+  <div class="qf" id="qf">
+    <button class="on" data-q="all">كل الجودات</button>
+    <button data-q="FHD">FHD</button>
+    <button data-q="HD">HD</button>
+    <button data-q="4K">4K</button>
+  </div>
+  <h2 id="ttl">قنوات beIN (27)</h2>
+  <div class="grid" id="grid">
+    <a class="ch" href="player.html?ch=bein_sport_hd" data-id="bein_sport_hd" data-group="sports" data-q="HD" data-name="bein sports">
+      <span class="q">HD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_hd.svg" alt="beIN Sports" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports</div>
+      <div class="meta">QA · 3 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_1_fhd" data-id="bein_sport_1_fhd" data-group="sports" data-q="FHD" data-name="bein sports 1">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_1_fhd.svg" alt="beIN Sports 1" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports 1</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_2_fhd" data-id="bein_sport_2_fhd" data-group="sports" data-q="FHD" data-name="bein sports 2">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_2_fhd.svg" alt="beIN Sports 2" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports 2</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_3_fhd" data-id="bein_sport_3_fhd" data-group="sports" data-q="HD" data-name="bein sports 3">
+      <span class="q">HD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_3_fhd.svg" alt="beIN Sports 3" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports 3</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_4_fhd" data-id="bein_sport_4_fhd" data-group="sports" data-q="FHD" data-name="bein sports 4">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_4_fhd.svg" alt="beIN Sports 4" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports 4</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_5_fhd" data-id="bein_sport_5_fhd" data-group="sports" data-q="FHD" data-name="bein sports 5">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_5_fhd.svg" alt="beIN Sports 5" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports 5</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_6_fhd" data-id="bein_sport_6_fhd" data-group="sports" data-q="FHD" data-name="bein sports 6">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_6_fhd.svg" alt="beIN Sports 6" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports 6</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_7_fhd" data-id="bein_sport_7_fhd" data-group="sports" data-q="FHD" data-name="bein sports 7">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_7_fhd.svg" alt="beIN Sports 7" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports 7</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_8_fhd" data-id="bein_sport_8_fhd" data-group="sports" data-q="FHD" data-name="bein sports 8">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_8_fhd.svg" alt="beIN Sports 8" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports 8</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_9_fhd" data-id="bein_sport_9_fhd" data-group="sports" data-q="FHD" data-name="bein sports 9">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_9_fhd.svg" alt="beIN Sports 9" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports 9</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_1_fr_hd" data-id="bein_sport_1_fr_hd" data-group="sports" data-q="FHD" data-name="bein sports 1 france">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_1_fr_hd.svg" alt="beIN Sports 1 France" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports 1 France</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_2_fr_hd" data-id="bein_sport_2_fr_hd" data-group="sports" data-q="FHD" data-name="bein sports 2 france">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_2_fr_hd.svg" alt="beIN Sports 2 France" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports 2 France</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_1_en_hd" data-id="bein_sport_1_en_hd" data-group="sports" data-q="FHD" data-name="bein sports english 1">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_1_en_hd.svg" alt="beIN Sports English 1" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports English 1</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_2_en_hd" data-id="bein_sport_2_en_hd" data-group="sports" data-q="FHD" data-name="bein sports english 2">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_2_en_hd.svg" alt="beIN Sports English 2" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports English 2</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sports_news" data-id="bein_sports_news" data-group="sports" data-q="FHD" data-name="bein sports news">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sports_news.svg" alt="beIN Sports News" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports News</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_xtra_1_hd" data-id="bein_sport_xtra_1_hd" data-group="sports" data-q="HD" data-name="bein sports xtra 1">
+      <span class="q">HD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_xtra_1_hd.svg" alt="beIN Sports Xtra 1" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports Xtra 1</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_xtra_2_hd" data-id="bein_sport_xtra_2_hd" data-group="sports" data-q="FHD" data-name="bein sports xtra 2">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_xtra_2_hd.svg" alt="beIN Sports Xtra 2" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports Xtra 2</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_sport_nba" data-id="bein_sport_nba" data-group="sports" data-q="FHD" data-name="bein sports nba">
+      <span class="q">FHD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_sport_nba.svg" alt="beIN Sports NBA" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports NBA</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_movies_hd_1" data-id="bein_movies_hd_1" data-group="movies" data-q="HD" data-name="bein movies 1 premiere">
+      <span class="q">HD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_movies_hd_1.svg" alt="beIN Movies 1 Premiere" data-fb="https://icon.horse/icon/beinsports.com" data-l="M" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Movies 1 Premiere</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_movies_hd_2" data-id="bein_movies_hd_2" data-group="movies" data-q="HD" data-name="bein movies 2 action">
+      <span class="q">HD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_movies_hd_2.svg" alt="beIN Movies 2 Action" data-fb="https://icon.horse/icon/beinsports.com" data-l="M" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Movies 2 Action</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_movies_hd_3" data-id="bein_movies_hd_3" data-group="movies" data-q="HD" data-name="bein movies 3 drama">
+      <span class="q">HD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_movies_hd_3.svg" alt="beIN Movies 3 Drama" data-fb="https://icon.horse/icon/beinsports.com" data-l="M" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Movies 3 Drama</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_movies_hd_4" data-id="bein_movies_hd_4" data-group="movies" data-q="HD" data-name="bein movies 4 family">
+      <span class="q">HD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_movies_hd_4.svg" alt="beIN Movies 4 Family" data-fb="https://icon.horse/icon/beinsports.com" data-l="M" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Movies 4 Family</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_series_hd_1" data-id="bein_series_hd_1" data-group="series" data-q="HD" data-name="bein series 1">
+      <span class="q">HD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_series_hd_1.svg" alt="beIN Series 1" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Series 1</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_series_hd_2" data-id="bein_series_hd_2" data-group="series" data-q="HD" data-name="bein series 2">
+      <span class="q">HD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_series_hd_2.svg" alt="beIN Series 2" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Series 2</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_drama_hd" data-id="bein_drama_hd" data-group="series" data-q="HD" data-name="bein drama 1">
+      <span class="q">HD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_drama_hd.svg" alt="beIN Drama 1" data-fb="https://icon.horse/icon/beinsports.com" data-l="D" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Drama 1</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_gourmet_hd" data-id="bein_gourmet_hd" data-group="series" data-q="HD" data-name="bein gourmet">
+      <span class="q">HD</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_gourmet_hd.svg" alt="beIN Gourmet" data-fb="https://icon.horse/icon/beinsports.com" data-l="G" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Gourmet</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a>
+
+    <a class="ch" href="player.html?ch=bein_4k_hdr" data-id="bein_4k_hdr" data-group="sports" data-q="4K" data-name="bein sports 4k hdr">
+      <span class="q">4K</span>
+      <div class="lg"><img class="" loading="lazy" src="logos/bein_4k_hdr.svg" alt="beIN Sports 4K HDR" data-fb="https://icon.horse/icon/beinsports.com" data-l="S" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.outerHTML='<span class=&apos;ph&apos;>'+this.dataset.l+'</span>'}"></div>
+      <div class="nm">beIN Sports 4K HDR</div>
+      <div class="meta">QA · 2 مصدر</div>
+    </a></div>
+  <p class="note" id="info"></p>
+  <p class="note">💡 البحث العلوي في هذه الصفحة يبحث في القنوات مباشرة. لإضافة قنوات من قائمة M3U خاصة بك اذهب إلى <a href="player.html" style="color:var(--red2)">المشغّل ⚙️ المصدر</a>.</p>
+</main>
+<footer>
+  <div style="max-width:900px;margin:0 auto 10px;line-height:1.9">
+    © <span data-yr></span> <b>M3EKRTA TV</b> — قنوات مباشرة، أفلام، مسلسلات وأنمي.
+    بيانات الأفلام والمسلسلات مقدمة من <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a> — هذا الموقع غير تابع لـ TMDB.
+    لا نستضيف أي بث؛ روابط القنوات ومصادرك الخاصة.
+  </div>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+    <a href="index.html">الرئيسية</a><a href="live.html">البث المباشر</a><a href="movies.html">أفلام</a>
+    <a href="series.html">مسلسلات</a><a href="anime.html">أنمي</a><a href="trending.html">الرائج</a>
+    <a href="search.html">بحث</a><a href="channels.json">API</a><a href="sitemap.xml">sitemap</a>
+  </div>
+</footer>
+</body>
+</html>

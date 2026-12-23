@@ -1,0 +1,36 @@
+/* ============================================================
+   M3EKRTA TV — movie / series player UI (used only when the URL
+   has ?type=movie|tv&id=… ; the IPTV player keeps its own CSS)
+   ============================================================ */
+.mp-wrap{max-width:1200px;margin:0 auto}
+.mp-screen{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--bd);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.mp-screen video{width:100%;height:100%;background:#000;display:block;object-fit:contain}
+.mp-screen .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.72);text-align:center;padding:20px;font-size:15px;z-index:3}
+.mp-screen .overlay.hide{display:none}
+.mp-ctrl{position:absolute;bottom:0;inset-inline:0;display:flex;align-items:center;gap:10px;padding:12px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.92));z-index:2}
+.mp-ctrl button,.mp-ctrl select{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px;font-family:inherit;transition:.2s}
+.mp-ctrl button:hover{background:var(--red)}
+.mp-ctrl select{background:#1c1c1c}
+.mp-ctrl input[type=range]{accent-color:var(--red);width:90px}
+.mp-ctrl .sp{flex:1}
+.mp-ctrl .time{font-size:12px;color:#ddd;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mp-bar{position:absolute;inset-inline:0;bottom:0;height:4px;background:rgba(255,255,255,.15);z-index:4;cursor:pointer}
+.mp-bar i{display:block;height:100%;width:0;background:var(--red);transition:width .15s linear}
+.mp-bar:hover{height:6px}
+.mp-titlebar{display:flex;gap:12px;align-items:center;margin:14px 0 6px}
+.mp-titlebar .badge{background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:6px;letter-spacing:.5px}
+.mp-titlebar .badge.ghost{background:transparent;border:1px solid var(--bd);color:var(--mut)}
+.mp-epnav{display:flex;gap:10px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+.mp-epnav .btn{min-width:160px;justify-content:center}
+.mp-epstone{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--mut2);margin:10px 0;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.mp-epstone b{color:var(--tx)}
+.mp-epstone .dot{width:8px;height:8px;border-radius:50%;background:var(--green,#46d369);box-shadow:0 0 8px var(--green,#46d369)}
+@media(max-width:600px){.mp-ctrl input[type=range]{display:none}.mp-ctrl .time{display:none}.mp-epnav .btn{min-width:120px}}
+
+/* when the official YouTube trailer is playing, YouTube provides its own controls */
+.mp-fsfloat{position:absolute;top:12px;inset-inline-end:12px;z-index:6;display:none;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:7px 11px;cursor:pointer;font-size:15px}
+.mp-fsfloat:hover{background:var(--red)}
+.mp-screen.yt .mp-ctrl,.mp-screen.yt .mp-bar{display:none}
+.mp-screen.yt .mp-fsfloat{display:inline-flex;align-items:center;justify-content:center}
+.mp-screen.yt video{opacity:0}
+.empty-hint{color:var(--mut);font-size:13px;text-align:center;padding:18px}

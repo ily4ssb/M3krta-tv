@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ily4ssb.github.io/M3krta-tv/</loc><priority>1.0</priority></url>
+  <url><loc>https://ily4ssb.github.io/M3krta-tv/live.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ily4ssb.github.io/M3krta-tv/movies.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ily4ssb.github.io/M3krta-tv/series.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ily4ssb.github.io/M3krta-tv/anime.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ily4ssb.github.io/M3krta-tv/trending.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ily4ssb.github.io/M3krta-tv/search.html</loc><priority>0.8</priority></url>
   <url><loc>https://ily4ssb.github.io/M3krta-tv/player.html</loc><priority>0.8</priority></url>
   <url><loc>https://ily4ssb.github.io/M3krta-tv/channels/bein_sport_hd.html</loc><priority>0.6</priority></url>
   <url><loc>https://ily4ssb.github.io/M3krta-tv/channels/bein_sport_1_fhd.html</loc><priority>0.6</priority></url>

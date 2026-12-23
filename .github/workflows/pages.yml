@@ -24,10 +24,20 @@ jobs:
         with:
           node-version: 20
 
+      # TMDB credentials are injected at build time from repository secrets / variables.
+      # Options (in order of preference):
+      #   1) TMDB_PROXY_URL  (repository variable)  → key stays server-side in the Cloudflare Worker
+      #   2) TMDB_READ_TOKEN (secret, v4 read token)
+      #   3) TMDB_API_KEY    (secret, v3 key)
+      # Nothing is hardcoded in the source; site/assets/tmdb-config.js is generated per build.
       - name: Build site
         run: node site/build.mjs
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          TMDB_PROXY_URL: ${{ vars.TMDB_PROXY_URL }}
+          TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TMDB_LANG: ${{ vars.TMDB_LANG || 'en-US' }}
 
       - name: Disable Jekyll
         run: touch site/.nojekyll
