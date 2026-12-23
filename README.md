@@ -39,7 +39,8 @@ M3EKRTA-TV/
 │   │   ├── home.js          homepage hero + rails
 │   │   ├── catalog.js       movies / series / anime / trending / search controller
 │   │   ├── title.js         details page
-│   │   ├── player.js        authorized movie/series player (only when ?type=&id=)
+│   │   ├── archive.js       Internet Archive (archive.org) full movies / episodes resolver
+│   │   ├── player.js        movie/series player: IA full video, episodes, trailer fallback
 │   │   ├── live.js          LIVE TV page extras (favourites, filters)
 │   │   └── tmdb-config.js   GENERATED from env — never edit, never commit a real key
 │   ├── index.html … player.html … channels/ logos/   (generated)
@@ -85,17 +86,29 @@ requests. If nothing is configured the pages show a clear "TMDB not configured" 
 
 ---
 
-## ▶️ Video player & legal sources
+## ▶️ Video player & legal full movies / series / anime
 
 - `player.html` keeps the **original IPTV player**: HLS.js, multi-source fallback, quality selector, volume,
   fullscreen, the **⚙️ Custom M3U Source Panel** (`localStorage.m3src`), channel cache (`localStorage.m3tv`),
   channel tabs and quality filters. `live.js` only adds favourites.
-- Adding `?type=movie|tv&id=<tmdb id>[&season=&episode=]` switches to the movie/series player (`assets/player.js`):
-  - **Official trailers / teasers / clips** from TMDB `videos` (played in YouTube's own embed player — always legal).
-  - **Authorized streams** listed in `site/streams.json` (schemas: movie → HLS/MP4 URL; tv → `{season: {episode: {hls}}}`).
-    Put only streams you have the right to distribute. If none exists the official trailer plays.
-  - Season selector, episode list, **previous / next episode**, auto-next on episode end, fullscreen, quality menu.
-  - No third-party streaming scraping, no unauthorized re-hosting.
+- Adding `?type=movie|tv&id=<tmdb id>[&season=&episode=]` switches to the movie/series player (`assets/player.js`),
+  which plays **full-length content** from **Internet Archive** (`assets/archive.js`):
+  1. TMDB gives the catalog data (poster, overview, cast, rating, seasons).
+  2. `archive.js` matches the title on archive.org (title + year, multi-episode items for series) and returns the
+     direct MP4 files: a single full movie, or every episode grouped by season (`S01E01` / `1x01` naming).
+  3. The player plays it in the HTML5 `<video>` element with a progress bar, ±10 s, volume, quality menu,
+     fullscreen, **season selector**, **episode list**, **previous / next episode**, auto-next on episode end.
+  4. If a file is broken, the next candidate is tried; if there is no full copy the **official trailer**
+     (TMDB `videos`, YouTube embed) plays as a fallback.
+  5. Owner-provided authorized streams in `site/streams.json` still take priority
+     (movie → HLS/MP4 URL; tv → `{season: {episode: {hls}}}`).
+
+  **Legality:** only items in archive.org's curated collections (`feature_films`, `classic_tv`,
+  `classic_cartoons`, `animationandcartoons`, `SciFi_Horror`, `moviesandfilms`, `silent_films`, `short_films`,
+  `Prelinger`) are accepted. User uploads (`opensource_movies`) are rejected — they include pirated copies.
+  Copyrighted titles therefore show the official trailer instead of a full film. No scraping, no re-hosting.
+  The details page (`title.html`) shows a badge when a full copy exists ("مشاهدة الفيلم كاملاً" /
+  "مشاهدة الحلقات كاملة — N حلقة").
 
 ---
 

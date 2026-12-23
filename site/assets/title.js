@@ -88,10 +88,11 @@
       '</div>' +
       '<div class="genres">' + genresHtml(d) + '</div>' +
       '<div class="acts">' +
-      '<a class="btn" href="' + watchHref + '">▶ ' + (isTv ? 'مشاهدة الحلقات' : 'المشاهدة') + '</a>' +
+      '<a class="btn" id="watchBtn" href="' + watchHref + '">▶ ' + (isTv ? 'مشاهدة الحلقات' : 'المشاهدة') + '</a>' +
       (trailer ? '<a class="btn ghost" href="#trailer">🎬 الإعلان الرسمي</a>' : '') +
       '<button class="btn ghost" type="button" id="shareBtn">🔗 مشاركة</button>' +
       '</div>' +
+      '<div id="watchHint" style="font-size:12px;color:var(--mut);margin-top:8px"></div>' +
       '</div>' +
       '</div>' +
       '</div>' +
@@ -133,6 +134,34 @@
 
     renderRec(d);
     if (isTv) renderSeasons(d);
+    updateAvailability(d);
+  }
+
+  /* check whether a full (authorized) Internet Archive copy exists → update the CTA */
+  function updateAvailability(d) {
+    var btn = UI.qs('#watchBtn'); if (!btn || !window.ARCHIVE) return;
+    var badge = D.createElement('span');
+    badge.id = 'fullBadge';
+    badge.style.cssText = 'font-size:11px;font-weight:700;color:var(--ok);margin-inline-start:6px';
+    btn.appendChild(badge);
+    window.ARCHIVE.resolve({ type: type, title: d.title || d.name, name: d.name, release_date: d.release_date, first_air_date: d.first_air_date }).then(function (ia) {
+      if (!ia) {
+        badge.textContent = '';
+        var chip = UI.qs('#watchHint');
+        if (chip) chip.textContent = 'لا توجد نسخة كاملة متاحة لهذا العنوان — يمكنك مشاهدة الإعلان الرسمي.';
+        return;
+      }
+      if (ia.isSeries) {
+        btn.firstChild.textContent = '▶ مشاهدة الحلقات كاملة';
+        badge.textContent = '• ' + ia.episodes.length + ' حلقة' + (ia.hasSeasonInfo ? ' / ' + ia.seasons.length + ' موسم' : '');
+      } else {
+        btn.firstChild.textContent = '▶ مشاهدة الفيلم كاملاً';
+        var mins = Math.round((ia.episodes[0].length || 0) / 60);
+        badge.textContent = mins ? '• ' + mins + ' دقيقة' : '';
+      }
+      var chip2 = UI.qs('#watchHint');
+      if (chip2) chip2.textContent = 'النسخة الكاملة من Internet Archive (ملكية عامة / مصرّح بها).';
+    }).catch(function () { });
   }
 
   function castHtml(d) {

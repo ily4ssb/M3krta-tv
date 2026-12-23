@@ -224,6 +224,7 @@ const head = ({ title, desc, canonical, page, scripts = [], extraHead = '' }) =>
 <script src="${asset('assets/tmdb-config.js')}" defer></script>
 <script src="${asset('assets/tmdb.js')}" defer></script>
 <script src="${asset('assets/ui.js')}" defer></script>
+<script src="${asset('assets/archive.js')}" defer></script>
 ${scripts.map(s => `<script src="${asset(s)}" defer></script>`).join('\n')}
 ${extraHead}
 </head>
@@ -500,7 +501,7 @@ function playerPage() {
   },100);
 })();
 </script>`;
-  src = src.replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="icon" href="favicon.svg">\n<link rel="stylesheet" href="' + asset('assets/site.css') + '">\n<link rel="stylesheet" href="' + asset('assets/player.css') + '">\n<script src="' + asset('assets/tmdb-config.js') + '" defer></script>\n<script src="' + asset('assets/tmdb.js') + '" defer></script>\n<script src="' + asset('assets/ui.js') + '" defer></script>\n<script src="' + asset('assets/player.js') + '" defer></script>');
+  src = src.replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="icon" href="favicon.svg">\n<link rel="stylesheet" href="' + asset('assets/site.css') + '">\n<link rel="stylesheet" href="' + asset('assets/player.css') + '">\n<script src="' + asset('assets/tmdb-config.js') + '" defer></script>\n<script src="' + asset('assets/tmdb.js') + '" defer></script>\n<script src="' + asset('assets/ui.js') + '" defer></script>\n<script src="' + asset('assets/archive.js') + '" defer></script>\n<script src="' + asset('assets/player.js') + '" defer></script>');
   // compact the original inline <style> so scrolling past it isn't needed
   src = src.replace(/<style>\n([\s\S]*?)\n<\/style>/, function (m, css) { return '<style>\n' + css.split('\n').map(function (l) { return l.trim(); }).filter(Boolean).join('\n') + '\n</style>'; });
   /* use self-hosted SVG logos in the single-page player too */

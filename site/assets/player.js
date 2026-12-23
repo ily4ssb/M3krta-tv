@@ -6,12 +6,15 @@
    untouched.
 
    Playback sources are LEGAL / AUTHORIZED only:
-     1) TMDB `videos` — official trailers / teasers / clips
-        served from YouTube's own player (no third-party stream
-        scraping, no unauthorized re-hosting).
-     2) An optional, self-hosted HLS stream listed in
-        /streams.json that the site owner has the rights to
-        distribute (see README). Nothing is hardcoded.
+     1) Internet Archive (archive.org) — public-domain / authorized
+        full films, classic TV series and anime (direct MP4 files,
+        incl. multi-season episode lists). Matched by title/year
+        via assets/archive.js.
+     2) An optional, self-hosted stream listed in /streams.json
+        that the site owner has the rights to distribute.
+     3) TMDB `videos` — official trailers (YouTube embed) as a
+        last-resort fallback.
+   Nothing is scraped or re-hosted.
    ============================================================ */
 (function () {
   'use strict';
@@ -21,8 +24,9 @@
 
   var T = window.TMDB, UI = window.UI, D = document;
   var state = {
-    data: null, season: +q.get('season') || 1, episode: +q.get('episode') || 0,
-    seasons: {}, ownStreams: null, hls: null, yt: null, epList: []
+    data: null, season: +q.get('season') || 0, episode: +q.get('episode') || 0,
+    seasons: {}, ownStreams: null, hls: null, yt: null, epList: [],
+    ia: null, iaSeason: 0, iaEps: []
   };
 
   function param(k, v) {
@@ -81,6 +85,8 @@
     var o = UI.qs('#ov'); o.classList.remove('hide');
     o.innerHTML = (spin ? '<div class="spin"></div>' : '') + html;
   }
+  function buffering() { showOverlay('<div>جاري تحميل الفيديو… قد يستغرق بضع ثوانٍ</div>', true); }
+  function showBuffering() { var o = UI.qs('#ov'); if (o && o.classList.contains('hide')) buffering(); }
   function hideOverlay() { UI.qs('#ov').classList.add('hide'); }
 
   /* ---------- native HLS <video> playback (for authorized streams) ---------- */
@@ -113,10 +119,44 @@
       v.src = url; v.onerror = function () { fail('تعذر تشغيل المصدر.'); }; safePlay(v);
     } else fail('المتصفح لا يدعم HLS.');
   }
-  function playMp4(url) {
-    var v = UI.qs('#v'); stopAll(); showOverlay('<div>جاري تحميل الفيديو...</div>', true);
-    v.src = url; v.onerror = function () { showOverlay('<div>⚠️ تعذر تشغيل الفيديو.</div>'); };
+  /* play a full MP4 from Internet Archive; if the file is broken (some IA
+     items have dead files) try the next candidate, else fall back to the trailer. */
+  function playMp4(url, itemId, fallbacks) {
+    var v = UI.qs('#v'); stopAll(); buffering();
+    var box = UI.qs('#pinfo'); if (box) box.dataset.mode = 'full';
+    var tried = 0;
+    var list = fallbacks || [];
+    function tryNext() {
+      if (tried < list.length) {
+        var nextU = list[tried++];
+        if (nextU && nextU !== url) { url = nextU; buffering(); v.src = url; v.load(); safePlay(v); return; }
+      }
+      showOverlay('<div>⚠️ تعذر تشغيل هذا الملف.</div><div style="display:flex;gap:8px;justify-content:center;margin-top:6px"><button class="btn sm" id="tryTrailer">🎬 شاهد الإعلان الرسمي</button></div>');
+      var b = UI.qs('#tryTrailer'); if (b) b.onclick = playTrailer;
+      updateStone(null);
+    }
+    v.onerror = function () { tryNext(); };
+    v.src = url; v.load();
     safePlay(v);
+    updateStone(itemId);
+  }
+  /* candidate URLs: the selected episode first, then other episodes of the item */
+  function iaFallbackUrls(curUrl) {
+    if (!state.ia) return [curUrl];
+    var eps = state.ia.episodes || [];
+    var out = [curUrl];
+    eps.forEach(function (e) { if (e.url && e.url !== curUrl && out.length < 4) out.push(e.url); });
+    return out;
+  }
+  function updateStone(itemId) {
+    var st = UI.qs('#sourceStone');
+    if (!st) return;
+    if (itemId) {
+      st.innerHTML = '<span class="dot"></span><span>المصدر: <b>نسخة كاملة</b> من Internet Archive (ملكية عامة / مصرّح بها) — ' +
+        '<a href="https://archive.org/details/' + encodeURIComponent(itemId) + '" target="_blank" rel="noopener" style="color:var(--red2)">صفحة المصدر ↗</a></span>';
+    } else if (state.data && state.data.videos) {
+      st.innerHTML = '<span class="dot"></span><span>المصدر: <b>الإعلان الرسمي</b> — TMDB / YouTube (لا توجد نسخة كاملة متاحة لهذا العنوان)</span>';
+    }
   }
   function safePlay(v) {
     var p = v.play();
@@ -184,24 +224,77 @@
       '<div style="font-size:12px;color:var(--mut);margin-top:4px" id="nowPlaying">—</div></div>' +
       '<a class="btn ghost sm" href="' + T.href({ type: type, id: id }) + '">التفاصيل الكاملة</a>' +
       '</div>' +
-      '<div class="mp-epstone" id="sourceStone"><span class="dot"></span><span>المصدر: ' + (own ? '<b>بث مصرّح به (HLS)</b> من streams.json' : '<b>الإعلان الرسمي</b> — TMDB / YouTube (بث غير مصرّح به غير متاح)') + '</span></div>';
+      '<div class="mp-epstone" id="sourceStone"><span class="dot"></span><span>جاري البحث عن نسخة كاملة…</span></div>';
   }
   function setNow(txt) { var n = UI.qs('#nowPlaying'); if (n) n.textContent = txt; }
 
-  /* ---------- TV: season + episode selector + prev/next ---------- */
+  /* ---------- seasons + episodes (Internet Archive full episodes / TMDB fallback) ---------- */
+  function iaSeasons() {
+    if (!state.ia) return [];
+    if (state.ia.hasSeasonInfo && state.ia.seasons.length) return state.ia.seasons.map(function (s) { return s.season; });
+    return [1];
+  }
+  function iaEpisodesOf(season) {
+    if (!state.ia) return [];
+    if (state.ia.hasSeasonInfo) {
+      return state.ia.episodes.filter(function (e) { return e.season === season; });
+    }
+    return state.ia.episodes; // single list (no season info)
+  }
   function renderEpisodes() {
-    if (type !== 'tv') return;
+    var host = UI.qs('#epnav');
+    if (!host) return;
+    if (state.ia && state.ia.isSeries) {
+      var seasons = iaSeasons();
+      if (!seasons.length) { host.innerHTML = ''; return; }
+      if (state.iaSeason === 0) {
+        state.iaSeason = state.season && seasons.indexOf(state.season) >= 0 ? state.season : seasons[0];
+      }
+      var eps = iaEpisodesOf(state.iaSeason);
+      host.innerHTML = '<h2>الحلقات <small style="color:var(--mut);font-size:13px;font-weight:400">(' + state.ia.episodes.length + ' حلقة' + (state.ia.hasSeasonInfo ? ' • ' + seasons.length + ' موسم' : '') + ')</small></h2>' +
+        (seasons.length > 1 ? '<div class="seasons" id="pseasons">' + seasons.map(function (sn) {
+          return '<button type="button" class="pill' + (sn === state.iaSeason ? ' on' : '') + '" data-s="' + sn + '">الموسم ' + sn + ' <small style="opacity:.6">(' + iaEpisodesOf(sn).length + ')</small></button>';
+        }).join('') + '</div>' : '') +
+        '<div class="eps" id="peps">' + eps.map(function (ep) {
+          var on = ep.number === state.episode && state.iaSeason === state.season;
+          return '<div class="ep" data-ep="' + ep.number + '" style="cursor:pointer' + (on ? ';border-color:var(--red);background:#1a0a0a' : '') + '">' +
+            '<span class="num">' + ep.number + '</span>' +
+            '<span class="eb"><span class="t">' + UI.esc(ep.title || ('الحلقة ' + ep.number)) + '</span>' +
+            '<span class="m">' + (ep.length ? UI.runtime(Math.round(ep.length / 60)) : '') + (ep.height ? ' • ' + ep.height + 'p' : '') + '</span></span>' +
+            '<span class="go">' + (on ? '▶ يُشغّل الآن' : '▶ تشغيل') + '</span></div>';
+        }).join('') + '</div>' +
+        '<div class="mp-epnav" id="epnavBtns"></div>';
+      var ps = UI.qs('#pseasons');
+      if (ps) ps.onclick = function (e) {
+        var b = e.target.closest('button[data-s]'); if (!b) return;
+        state.iaSeason = +b.dataset.s; state.season = state.iaSeason;
+        state.episode = (iaEpisodesOf(state.iaSeason)[0] || {}).number || 1;
+        param('season', state.season); param('episode', state.episode);
+        renderEpisodes(); playCurrent();
+      };
+      UI.qs('#peps').onclick = function (e) {
+        var row = e.target.closest('.ep'); if (!row) return;
+        state.episode = +row.dataset.ep; state.iaSeason = state.season;
+        param('season', state.season); param('episode', state.episode);
+        renderEpisodes(); playCurrent();
+        UI.qs('#screen').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+      renderNavButtons();
+      return;
+    }
+    // TMDB-only fallback (no Internet Archive copy): show TMDB season/episode list
+    if (type !== 'tv') { host.innerHTML = ''; return; }
     var d = state.data;
     var seasons = (d.seasons || []).filter(function (s) { return s.season_number > 0; });
     if (!seasons.length) seasons = d.seasons || [];
-    if (!seasons.length) { UI.qs('#epnav').innerHTML = ''; return; }
+    if (!seasons.length) { host.innerHTML = ''; return; }
     if (!seasons.some(function (s) { return s.season_number === state.season; })) state.season = seasons[0].season_number;
-    var host = UI.qs('#epnav');
     host.innerHTML = '<h2>الحلقات</h2>' +
       '<div class="seasons" id="pseasons">' + seasons.map(function (s) {
         return '<button type="button" class="pill' + (s.season_number === state.season ? ' on' : '') + '" data-s="' + s.season_number + '">الموسم ' + s.season_number + '</button>';
       }).join('') + '</div>' +
-      '<div class="eps" id="peps"><div class="state"><div class="spin"></div>جاري تحميل الحلقات...</div></div>';
+      '<div class="eps" id="peps"><div class="state"><div class="spin"></div>جاري تحميل الحلقات...</div></div>' +
+      '<div class="mp-epnav" id="epnavBtns"></div>';
     UI.qs('#pseasons').onclick = function (e) {
       var b = e.target.closest('button[data-s]'); if (!b) return;
       state.season = +b.dataset.s; state.episode = 0; param('season', state.season); param('episode', null);
@@ -241,29 +334,61 @@
       paintEps(sd, false); playCurrent();
       UI.qs('#screen').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
+    renderNavButtons();
     if (autoplay || (state.episode && +q.get('episode') === state.episode)) playCurrent();
   }
+  function currentList() {
+    if (state.ia && state.ia.isSeries) return iaEpisodesOf(state.iaSeason);
+    return state.epList || [];
+  }
+  function currentIndex() {
+    var list = currentList();
+    var key = (state.ia && state.ia.isSeries) ? function (e) { return e.number === state.episode; } : function (e) { return e.episode_number === state.episode; };
+    return list.findIndex(key);
+  }
   function epNavButtons() {
-    var eps = state.epList || [];
-    if (type !== 'tv' || !eps.length) return '';
-    var i = eps.findIndex(function (e) { return e.episode_number === state.episode; });
-    var prev = i > 0 ? eps[i - 1].episode_number : 0, next = i >= 0 && i < eps.length - 1 ? eps[i + 1].episode_number : 0;
-    return '<div class="row" style="justify-content:center">' +
-      '<button class="btn ghost sm" type="button" id="epPrev"' + (prev ? '' : ' disabled') + '>⏮ الحلقة السابقة</button>' +
-      '<button class="btn ghost sm" type="button" id="epNext"' + (next ? '' : ' disabled') + '>الحلقة التالية ⏭</button>' +
-      '</div>';
+    var hasPrev = false, hasNext = false;
+    if (state.ia && state.ia.isSeries) {
+      var list = currentList(); var i = currentIndex();
+      hasPrev = i > 0; hasNext = i >= 0 && i < list.length - 1;
+      // also allow moving to neighbouring seasons
+      var seasons = iaSeasons(); var si = seasons.indexOf(state.iaSeason);
+      if (i === 0 && si > 0) hasPrev = true;
+      if (i === list.length - 1 && si >= 0 && si < seasons.length - 1) hasNext = true;
+    } else if (type === 'tv' && state.epList.length) {
+      var eps = state.epList; var j = currentIndex();
+      hasPrev = j > 0; hasNext = j >= 0 && j < eps.length - 1;
+    } else return '';
+    return '<button class="btn ghost sm" type="button" id="epPrev"' + (hasPrev ? '' : ' disabled') + '>⏮ الحلقة السابقة</button>' +
+      '<button class="btn ghost sm" type="button" id="epNext"' + (hasNext ? '' : ' disabled') + '>الحلقة التالية ⏭</button>';
   }
   function renderNavButtons() {
-    var host = UI.qs('#epnav');
-    var old = UI.qs('#epnavBtns', host); if (old) old.remove();
-    if (type !== 'tv') return;
-    var div = D.createElement('div'); div.id = 'epnavBtns';
-    div.innerHTML = epNavButtons(); host.appendChild(div);
+    var host = UI.qs('#epnavBtns');
+    if (!host) return;
+    host.innerHTML = epNavButtons();
     var p = UI.qs('#epPrev'), n = UI.qs('#epNext');
-    var eps = state.epList || [];
-    var i = eps.findIndex(function (e) { return e.episode_number === state.episode; });
-    if (p) p.onclick = function () { if (i > 0) { state.episode = eps[i - 1].episode_number; param('episode', state.episode); loadSeason(); playCurrent(); paintActive(); } };
-    if (n) n.onclick = function () { if (i >= 0 && i < eps.length - 1) { state.episode = eps[i + 1].episode_number; param('episode', state.episode); loadSeason(); playCurrent(); paintActive(); } };
+    if (p) p.onclick = function () { step(-1); };
+    if (n) n.onclick = function () { step(1); };
+  }
+  function step(dir) {
+    if (state.ia && state.ia.isSeries) {
+      var list = currentList(); var i = currentIndex();
+      var seasons = iaSeasons(); var si = seasons.indexOf(state.iaSeason);
+      if (i + dir < 0) {
+        if (si > 0) { state.iaSeason = seasons[si - 1]; state.season = state.iaSeason; var l2 = iaEpisodesOf(state.iaSeason); state.episode = l2[l2.length - 1].number; }
+      } else if (i + dir >= list.length) {
+        if (si >= 0 && si < seasons.length - 1) { state.iaSeason = seasons[si + 1]; state.season = state.iaSeason; var l3 = iaEpisodesOf(state.iaSeason); state.episode = l3[0].number; }
+      } else { state.episode = list[i + dir].number; }
+      param('season', state.season); param('episode', state.episode);
+      renderEpisodes(); playCurrent();
+      return;
+    }
+    if (type === 'tv') {
+      var eps = state.epList || []; var j = currentIndex();
+      if (j + dir < 0 || j + dir >= eps.length) return;
+      state.episode = eps[j + dir].episode_number; param('episode', state.episode);
+      paintActive(); playCurrent();
+    }
   }
   function paintActive() {
     var sd = state.seasons[state.season]; if (!sd) return;
@@ -280,20 +405,24 @@
   function playCurrent() {
     var d = state.data;
     var title = type === 'tv' ? d.name : d.title;
-    var ep = null;
-    if (type === 'tv') {
-      var sd = state.seasons[state.season];
-      if (sd && sd.episodes) ep = sd.episodes.filter(function (e) { return e.episode_number === state.episode; })[0] || null;
-    }
     setNow(type === 'tv'
-      ? 'الموسم ' + state.season + ' • الحلقة ' + state.episode + (ep && ep.name ? ' — ' + ep.name : '') + ' — ' + title
+      ? (state.ia && state.ia.isSeries ? ('الموسم ' + state.iaSeason + ' • ') : 'الموسم ' + state.season + ' • ') + 'الحلقة ' + state.episode + ' — ' + title
       : title);
+
+    // 1) owner-provided authorized stream (streams.json)
     var own = ownUrlFor(state.season, state.episode);
     if (own) {
       if (/\.m3u8(\?|$)/i.test(own)) playHls(own, title); else playMp4(own);
       return;
     }
-    // no authorized stream → official trailer (always legal) via TMDB videos
+    // 2) Internet Archive full video (movie / episode)
+    if (state.ia) {
+      var ep = null;
+      if (state.ia.isSeries) ep = iaEpisodesOf(state.iaSeason).filter(function (e) { return e.number === state.episode; })[0] || null;
+      else ep = state.ia.episodes[0];
+      if (ep && ep.url) { playMp4(ep.url, state.ia.itemId, iaFallbackUrls(ep.url)); return; }
+    }
+    // 3) official trailer fallback
     playTrailer();
   }
 
@@ -342,7 +471,9 @@
     var v = UI.qs('#v');
     var fill = UI.qs('#fill'), time = UI.qs('#time'), bar = UI.qs('#bar');
     v.onplaying = function () { hideOverlay(); UI.qs('#pp').textContent = '⏸'; };
-    v.onwaiting = function () { showOverlay('', true); };
+    v.onwaiting = function () { buffering(); };
+    v.onstalled = function () { buffering(); };
+    v.oncanplay = function () { hideOverlay(); };
     v.onpause = function () { UI.qs('#pp').textContent = '▶'; };
     v.onended = function () { nextEpisodeOnEnd(); };
     v.onerror = function () { /* handled in play functions */ };
@@ -383,6 +514,7 @@
   }
   function nextEpisodeOnEnd() {
     if (type !== 'tv') return;
+    if (state.ia && state.ia.isSeries) { step(1); return; }
     var eps = state.epList || [];
     var i = eps.findIndex(function (e) { return e.episode_number === state.episode; });
     if (i >= 0 && i < eps.length - 1) {
@@ -402,8 +534,28 @@
         state.data = d;
         renderInfo();
         renderMore();
-        if (type === 'tv') { renderEpisodes(); }
-        else playCurrent();
+        // look up a full Internet Archive copy (movie / series episodes)
+        var lookup = window.ARCHIVE ? window.ARCHIVE.resolve({ type: type, title: d.title || d.name, name: d.name, release_date: d.release_date, first_air_date: d.first_air_date }) : Promise.resolve(null);
+        return lookup.then(function (ia) {
+          state.ia = ia;
+          if (ia) {
+            state.iaSeason = 1;
+            state.season = state.season || 1;
+            if (ia.isSeries) {
+              if (ia.hasSeasonInfo && ia.seasons.length) {
+                var want = +q.get('season') || 0;
+                state.iaSeason = ia.seasons.some(function (s) { return s.season === want; }) ? want : ia.seasons[0].season;
+                state.season = state.iaSeason;
+              } else { state.iaSeason = 1; state.season = 1; }
+              var firstList = iaEpisodesOf(state.iaSeason);
+              if (!state.episode) state.episode = (firstList[0] || {}).number || 1;
+            } else {
+              state.season = 0; state.episode = 1;
+            }
+          }
+          if (type === 'tv') renderEpisodes(); else UI.qs('#epnav').innerHTML = '';
+          playCurrent();
+        });
       }).catch(function () {
         UI.qs('#mp').innerHTML = UI.stateHtml('error', 'تعذر تحميل هذا العنوان.') +
           '<div style="text-align:center;margin-top:12px"><a class="btn ghost sm" href="index.html">الرئيسية</a></div>';
