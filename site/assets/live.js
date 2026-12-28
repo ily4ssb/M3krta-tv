@@ -14,7 +14,7 @@
 
   var FAV_KEY = 'm3tv:favs';
   function favs() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch (e) { return []; } }
-  function setFavs(a) { try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch (e) {} }
+  function setFavs(a) { try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch (e) { } }
 
   var tab = 'all', qual = 'all', term = '', onlyFav = false;
   var grid = $('grid');

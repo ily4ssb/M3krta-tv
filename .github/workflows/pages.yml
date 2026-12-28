@@ -33,11 +33,30 @@ jobs:
       - name: Build site
         run: node site/build.mjs
         env:
-          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.repository.name }}
           TMDB_PROXY_URL: ${{ vars.TMDB_PROXY_URL }}
           TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           TMDB_LANG: ${{ vars.TMDB_LANG || 'en-US' }}
+          # fail the deploy loudly if no TMDB credential reaches the build
+          TMDB_REQUIRED: '1'
+
+      # Verify the playback system is present in the built output before uploading.
+      # Fails the deploy if the player / archive module or a required asset is missing,
+      # instead of publishing a site whose Watch buttons cannot play full-length media.
+      - name: Verify playback build
+        run: |
+          node --check site/assets/player.js
+          node --check site/assets/archive.js
+          node --check site/assets/title.js
+          node --check site/assets/tmdb.js
+          test -f site/player.html
+          test -f site/assets/player.css
+          test -f site/streams.json
+          grep -q "archive.js" site/player.html
+          grep -q "player.js" site/player.html
+          node -e "const fs=require('fs');JSON.parse(fs.readFileSync('site/streams.json','utf8'));console.log('streams.json valid JSON')"
+          echo "✔ playback build verified"
 
       - name: Disable Jekyll
         run: touch site/.nojekyll

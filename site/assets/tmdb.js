@@ -229,6 +229,15 @@
     person: function (id) { return api('/person/' + id, { append_to_response: 'combined_credits' }); },
     byGenre: function (type, genreId, page, extra) {
       return api('/discover/' + type, Object.assign({ with_genres: genreId, sort_by: 'popularity.desc', page: page || 1, include_adult: false }, extra || {}));
+    },
+    /* where to watch legally (TMDB watch/providers) */
+    availability: function (type, titleId, region) {
+      region = (region || 'US').toUpperCase();
+      return api('/' + type + '/' + titleId + '/watch/providers').then(function (d) {
+        var r = (d && d.results && d.results[region]) || {};
+        r.link = r.link || '';
+        return r;
+      });
     }
   };
 

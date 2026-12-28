@@ -694,9 +694,10 @@ write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40
 /* streams.json — optional authorized self-hosted streams (owner-provided; keep if present) */
 if (!fs.existsSync(path.join(OUT, 'streams.json'))) {
   write('streams.json', JSON.stringify({
-    _comment: 'Authorized streams only (HLS/MP4 URLs you are legally allowed to distribute). Keys are TMDB ids. Example: {"movie":{"550":"https://cdn.example/authorized/master.m3u8"},"tv":{"1399":{"1":{"1":{"hls":"https://cdn.example/authorized/s01e01.m3u8"}}}}}',
+    _comment: 'Authorized streams only (HLS .m3u8 / MP4 / WebM URLs you are legally allowed to distribute). Keys are TMDB ids; "anime" uses the same shape as "tv". A value may be a URL, an array of URLs (failover order), or {sources:[{url,label,quality,subtitles:[{url,label,lang}]}]}. Never put trailer/YouTube URLs here — trailers are not playback sources. Example: {"movie":{"550":"https://cdn.example/authorized/master.m3u8"},"tv":{"1399":{"1":{"1":"https://cdn.example/authorized/s01e01.m3u8"}}},"anime":{"1399":{"1":{"1":"https://cdn.example/authorized/ep01.mp4"}}}}',
     movie: {},
-    tv: {}
+    tv: {},
+    anime: {}
   }, null, 2));
 }
 

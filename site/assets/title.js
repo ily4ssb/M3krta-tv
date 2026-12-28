@@ -8,9 +8,15 @@
   'use strict';
   var T = window.TMDB, UI = window.UI, D = document;
   var type = 'movie', id = '', data = null, seasonData = {}, currentSeason = 1;
+  var anime = false;
 
   function param(k) { return new URLSearchParams(location.search).get(k) || ''; }
 
+  function isAnime(d) {
+    if (type !== 'tv') return false;
+    var g = (d.genre_ids || []).concat((d.genres || []).map(function (x) { return x.id; }));
+    return g.indexOf(16) >= 0 && (d.original_language === 'ja' || (d.origin_country && d.origin_country.indexOf('JP') >= 0));
+  }
   function trailerKey(d) {
     var vids = (d && d.videos && d.videos.results) || [];
     var pick = vids.filter(function (v) { return v.site === 'YouTube' && (v.type === 'Trailer' || v.type === 'Teaser'); })[0]
@@ -68,7 +74,8 @@
     var trailer = trailerKey(d);
     var cert = certOf(d);
     var isTv = type === 'tv';
-    var watchHref = 'player.html?type=' + type + '&id=' + d.id + (isTv && d.seasons && d.seasons.length ? '&season=1&episode=1' : '');
+    var isAnimeTitle = isAnime(d);
+    var watchHref = 'player.html?type=' + type + '&id=' + d.id + (isTv && d.seasons && d.seasons.length ? '&season=1&episode=1' : '') + (isAnimeTitle ? '&anime=1' : '');
 
     hero.innerHTML =
       '<div class="detail-backdrop">' +
@@ -77,7 +84,7 @@
       '<div class="inner">' +
       '<div class="poster">' + (poster ? '<img src="' + poster + '" alt="' + UI.esc(title) + '" onerror="this.style.display=\'none\'">' : '<div class="noimg">No image</div>') + '</div>' +
       '<div class="info">' +
-      '<div class="crumb"><a href="index.html">الرئيسية</a> / <a href="' + (isTv ? 'series.html' : 'movies.html') + '">' + (isTv ? 'المسلسلات' : 'الأفلام') + '</a> / ' + UI.esc(title) + '</div>' +
+      '<div class="crumb"><a href="index.html">الرئيسية</a> / <a href="' + (isAnimeTitle ? 'anime.html' : isTv ? 'series.html' : 'movies.html') + '">' + (isAnimeTitle ? 'الأنمي' : isTv ? 'المسلسلات' : 'الأفلام') + '</a> / ' + UI.esc(title) + '</div>' +
       '<h1>' + UI.esc(title) + '</h1>' +
       '<div class="facts">' +
       '<span class="rate">★ ' + rating + '</span><span>' + (d.vote_count ? Number(d.vote_count).toLocaleString('en-US') + ' تقييم' : '') + '</span>' +
@@ -88,7 +95,7 @@
       '</div>' +
       '<div class="genres">' + genresHtml(d) + '</div>' +
       '<div class="acts">' +
-      '<a class="btn" id="watchBtn" href="' + watchHref + '">▶ ' + (isTv ? 'مشاهدة الحلقات' : 'المشاهدة') + '</a>' +
+      '<a class="btn" id="watchBtn" href="' + watchHref + '">▶ ' + (isTv ? 'مشاهدة الحلقات كاملة' : 'مشاهدة الفيلم كاملاً') + '</a>' +
       (trailer ? '<a class="btn ghost" href="#trailer">🎬 الإعلان الرسمي</a>' : '') +
       '<button class="btn ghost" type="button" id="shareBtn">🔗 مشاركة</button>' +
       '</div>' +
@@ -100,7 +107,7 @@
       '<div>' +
       '<h2 style="margin-top:0">القصة</h2>' +
       '<p class="overview">' + (d.overview ? UI.esc(d.overview) : 'لا يوجد وصف متاح لهذا العنوان حاليًا.') + '</p>' +
-      (trailer ? '<h2 id="trailer">الإعلان الرسمي</h2><div class="trailer"><iframe loading="lazy" src="' + UI.youtube(trailer) + '" title="Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' : '') +
+      (trailer ? '<h2 id="trailer">الإعلان الرسمي <small style="color:var(--mut);font-weight:400;font-size:12px">(فيديو ترويجي — لا يُستعمل كمصدر تشغيل رئيسي)</small></h2><div class="trailer"><iframe loading="lazy" src="' + UI.youtube(trailer) + '" title="Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' : '') +
       (isTv ? '<div id="tvSection"><h2>المواسم والحلقات</h2><div id="seasons" class="seasons"></div><div id="eps" class="eps"></div></div>' : '') +
       '<div id="recWrap"><h2>مقترحات مشابهة</h2><div id="rec" class="rail"><div class="rail-track"></div></div></div>' +
       '</div>' +
@@ -148,7 +155,7 @@
       if (!ia) {
         badge.textContent = '';
         var chip = UI.qs('#watchHint');
-        if (chip) chip.textContent = 'لا توجد نسخة كاملة متاحة لهذا العنوان — يمكنك مشاهدة الإعلان الرسمي.';
+        if (chip) chip.textContent = 'لا توجد نسخة كاملة مصرّح بها لهذا العنوان حاليًا — المشغّل سيعرض رسالة «غير متاح» بدل تشغيل الإعلان.';
         return;
       }
       if (ia.isSeries) {
@@ -227,7 +234,7 @@
       if (!eps.length) { epsEl.innerHTML = UI.stateHtml('empty', 'لا توجد حلقات في هذا الموسم.'); return; }
       epsEl.innerHTML = eps.map(function (ep) {
         var still = ep.still_path ? T.still(ep.still_path, 'w300') : '';
-        var href = 'player.html?type=tv&id=' + d.id + '&season=' + currentSeason + '&episode=' + ep.episode_number;
+        var href = 'player.html?type=tv&id=' + d.id + '&season=' + currentSeason + '&episode=' + ep.episode_number + (anime ? '&anime=1' : '');
         return '<a class="ep" href="' + href + '">' +
           '<span class="num">' + ep.episode_number + '</span>' +
           (still ? '<span class="thumb"><img loading="lazy" src="' + still + '" alt="" onerror="this.parentElement.style.display=\'none\'"></span>' : '') +
@@ -243,6 +250,7 @@
   function boot() {
     type = param('type') === 'tv' ? 'tv' : 'movie';
     id = param('id');
+    anime = type === 'tv' && (param('anime') === '1' || param('kind') === 'anime');
     var root = UI.qs('#detail');
     if (!id) { root.innerHTML = UI.stateHtml('error', 'لم يتم تحديد عنوان.'); return; }
     T.ready().then(function () {
@@ -250,6 +258,7 @@
       root.innerHTML = '<div class="state"><div class="spin"></div><div>جاري تحميل التفاصيل...</div></div>';
       T.Q.title(type, id).then(function (d) {
         if (!d || d.success === false) throw new Error('not found');
+        anime = anime || isAnime(d);
         render(d);
       }).catch(function () {
         root.innerHTML = UI.stateHtml('error', 'تعذر تحميل تفاصيل هذا العنوان.') +
